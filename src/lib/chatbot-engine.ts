@@ -5,9 +5,11 @@ function normalize(question: string): string {
 }
 
 function getTopic(normalizedQ: string): string | null {
+  if (normalizedQ.includes("agentic") || normalizedQ.includes("llm") || normalizedQ.includes("rag") || normalizedQ.includes("ai experience") || normalizedQ.includes("artificial intelligence")) return "ai";
   if (normalizedQ.includes("who is aziz") || (normalizedQ.includes("who is") && normalizedQ.includes("ouhibi"))) return "generalProfile";
   if (normalizedQ.includes("technolog") || normalizedQ.includes("what tech") || normalizedQ.includes("skills") || normalizedQ.includes("tools")) return "skillsProgramming";
-  if (normalizedQ.includes("cicd") || normalizedQ.includes("ci/cd") || normalizedQ.includes("anomaly") || normalizedQ.includes("devops") || normalizedQ.includes("tunisie")) return "ciCdAiAnomaly";
+  if (normalizedQ.includes("wehacklabs")) return "wehacklabs";
+  if (normalizedQ.includes("cicd") || normalizedQ.includes("ci/cd") || normalizedQ.includes("aiops") || normalizedQ.includes("anomaly") || normalizedQ.includes("devops") || normalizedQ.includes("tunisie")) return "ciCdAiAnomaly";
   if (normalizedQ.includes("mobile app") || normalizedQ.includes("what mobile") || normalizedQ.includes("arabsoft")) return "arabsoft";
   if (normalizedQ.includes("karhebti")) return "karhebti";
   if (normalizedQ.includes("vetai") || normalizedQ.includes("animalia")) return "vetaiAnimalia";
@@ -15,7 +17,7 @@ function getTopic(normalizedQ: string): string | null {
   if (normalizedQ.includes("backend technol")) return "backendApis";
   if (normalizedQ.includes("contact")) return "contact";
   if (normalizedQ.includes("hedera") || normalizedQ.includes("hcda") || normalizedQ.includes("hcf")) return "hedera";
-  if (normalizedQ.includes("nvidia") || normalizedQ.includes("diffusion") || normalizedQ.includes("generative ai")) return "nvidia";
+  if (normalizedQ.includes("nvidia") || normalizedQ.includes("diffusion") || normalizedQ.includes("generative ai") || normalizedQ.includes("deep learning") || normalizedQ.includes("predictive maintenance")) return "nvidia";
   if (normalizedQ.includes("certif") || normalizedQ.includes("license") || normalizedQ.includes("credential")) return "certifications";
   if (normalizedQ.includes("education")) return "generalProfile";
   if (normalizedQ.includes("language")) return "languages";
@@ -28,6 +30,7 @@ function formatTopic(topic: string): string | null {
   const kb = portfolioData.chatbotKnowledgeBase;
   switch (topic) {
     case "generalProfile": return kb.generalProfile;
+    case "ai": return kb.ai;
     case "certifications": return kb.certifications;
     case "hedera": return kb.hedera;
     case "nvidia": return kb.nvidia;

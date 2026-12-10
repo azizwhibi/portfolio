@@ -38,8 +38,14 @@ export function Skills() {
         <BlurFade inView>
           <h2 className="text-3xl font-bold tracking-tight text-white mb-4">Skills</h2>
           <p className="text-gray-400 text-lg mb-12 max-w-2xl">
-            Technologies and practices I work with across backend, mobile, and DevOps.
+            Technologies and practices I work with across Agentic AI, AIOps, full-stack systems, and automated code validation.
           </p>
+        </BlurFade>
+
+        <BlurFade delay={0.05} inView>
+          <div className="bg-gradient-to-br from-blue-600/10 to-purple-600/10 border border-blue-600/20 rounded-2xl p-6 mb-8">
+            <SkillGrid title="AI, ML & Agentic Systems" items={skills.aiAndAgents} isTextOnly />
+          </div>
         </BlurFade>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -77,7 +83,7 @@ export function Skills() {
           <BlurFade delay={0.6} inView>
             <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 space-y-6">
               <SkillGrid
-                title="Engineering Practices"
+                title="Testing, QA & Engineering Practices"
                 items={skills.engineeringPractices}
                 isTextOnly
               />

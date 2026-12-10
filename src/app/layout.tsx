@@ -13,17 +13,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aziz Ouhibi | Backend, Mobile and CI/CD Developer",
-  description: "Portfolio of Aziz Ouhibi, a software engineering student focused on backend development, mobile applications, REST APIs, CI/CD automation, Docker, and cloud technologies.",
+  title: "Aziz Ouhibi | Agentic AI & Software Quality Engineer",
+  description: "Portfolio of Aziz Ouhibi, a software engineering student at ESPRIT specializing in Agentic AI, LLM & RAG workflows, AIOps, automated code validation, and AI-powered full-stack & mobile engineering.",
   openGraph: {
-    title: "Aziz Ouhibi — Software Engineering Portfolio",
-    description: "Discover Aziz Ouhibi's backend, mobile development, CI/CD automation, and software engineering projects.",
+    title: "Aziz Ouhibi — Agentic AI & Software Engineering Portfolio",
+    description: "Discover Aziz Ouhibi's work in Agentic AI automation, AIOps, LLM integrations, automated code validation, and AI-powered software systems.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aziz Ouhibi — Software Engineering Portfolio",
-    description: "Discover Aziz Ouhibi's backend, mobile development, CI/CD automation, and software engineering projects.",
+    title: "Aziz Ouhibi — Agentic AI & Software Engineering Portfolio",
+    description: "Discover Aziz Ouhibi's work in Agentic AI automation, AIOps, LLM integrations, automated code validation, and AI-powered software systems.",
   },
   icons: {
     icon: "/favicon.ico",

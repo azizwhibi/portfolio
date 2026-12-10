@@ -120,7 +120,7 @@ export function Chatbot() {
     {
       id: "welcome",
       role: "assistant",
-      content: `Hi! I'm Aziz's portfolio assistant. I can tell you about my background, projects, skills, experience, education, certification, and career interests.\n\nTry asking:\n- What technologies does Aziz use?\n- What did Aziz build at ArabSoft?\n- What is Karhebti?\n- Is Aziz AWS certified?`,
+      content: `Hi! I'm Aziz's portfolio assistant. I can tell you about his Agentic AI work, AIOps experience, projects, skills, certifications, and career interests.\n\nTry asking:\n- What is Aziz's Agentic AI experience?\n- What did Aziz build at Tunisie Telecom?\n- What is Karhebti?\n- Tell me about Aziz's NVIDIA AI certifications.`,
     },
   ];
 
@@ -193,7 +193,7 @@ export function Chatbot() {
                     {defaultMessages[0].content}
                   </div>
                   <div className="flex flex-wrap gap-2 justify-center mt-4">
-                    {["What technologies does Aziz use?", "What did Aziz build at ArabSoft?", "What is Karhebti?", "Is Aziz AWS certified?"].map((q) => (
+                    {["What is Aziz's Agentic AI experience?", "What did Aziz build at Tunisie Telecom?", "What is Karhebti?", "Tell me about Aziz's NVIDIA AI certifications."].map((q) => (
                       <button
                         key={q}
                         onClick={() => handleSuggestedQuestion(q)}

@@ -11,64 +11,92 @@ export interface CertificateItem {
   verifyUrl?: string;
 }
 
+export interface CvItem {
+  id: "fr" | "en";
+  label: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  pdfUrl: string;
+  downloadName: string;
+}
+
 export const portfolioData = {
   name: "Aziz Ouhibi",
   age:22,
-  title: "Software Engineering Student | Backend, Mobile and CI/CD Developer",
+  title: "Software Engineering Student | Agentic AI & Software Quality Engineer",
   location: "Ariana, Tunisia",
   email: "ouhibi.aziz@esprit.tn",
   phone: "+216 93 177 115",
   github: "https://github.com/azizwhibi",
   linkedin: "https://www.linkedin.com/in/azizouhibi/",
   hero: {
-    headline: "Building reliable mobile apps, backend services, and automated delivery pipelines.",
+    headline: "Engineering Agentic AI workflows, intelligent systems, and automated code validation.",
     description:
-      "Software engineering student focused on backend development, cross-platform and native mobile applications, REST APIs, CI/CD automation, Docker, and cloud-oriented engineering practices.",
+      "Software engineering student at ESPRIT specializing in Agentic AI, LLM & RAG integrations, AIOps, and automated code validation—building AI-powered full-stack, mobile, and CI/CD systems with strong software quality guarantees.",
     ctaPrimary: "View My Projects",
     ctaSecondary: "Get In Touch",
   },
+  cvs: [
+    {
+      id: "fr",
+      label: "French CV",
+      title: "Aziz Ouhibi — CV (Français)",
+      subtitle: "Curriculum Vitae — Version Française",
+      image: "/cv/aziz_cv.png",
+      pdfUrl: "/cv/aziz_cv.pdf",
+      downloadName: "Aziz_Ouhibi_CV_FR.pdf",
+    },
+    {
+      id: "en",
+      label: "English CV",
+      title: "Aziz Ouhibi — Resume (English)",
+      subtitle: "Curriculum Vitae — English Version",
+      image: "/cv/aziz_resume.png",
+      pdfUrl: "/cv/aziz_resume.pdf",
+      downloadName: "Aziz_Ouhibi_Resume_EN.pdf",
+    },
+  ] as readonly CvItem[],
   about: {
     summary:
-      "I am a software engineering student at ESPRIT with practical experience in mobile, backend, and CI/CD development. I enjoy taking software from early requirements through implementation, testing, debugging, and delivery.",
+      "I am a software engineering student at ESPRIT specializing in Agentic AI, AI-powered software engineering, and automated code validation. With a strong foundation in full-stack, mobile, and DevOps engineering, I focus on turning LLM, deep learning, and machine learning capabilities into reliable, production-ready systems.",
     experience:
-      "I have worked on React Native and Flutter applications, native Android and iOS development, NestJS and Flask backend services, REST API design, JWT authentication, database integration, Docker-based development, GitHub Actions automation, and CI/CD monitoring workflows.",
+      "Across roles at WeHackLabs, Tunisie Telecom, and ArabSoft, I have engineered automated agent workflows (Agy, Codex, Claude Code) with custom skills, subagents, and automated code validation; built decoupled AI-powered applications and scalable REST APIs (React, Next.js, NestJS); developed a Python/Flask CI/CD observability dashboard reducing incident diagnosis time by 30% alongside 4 GitHub Actions pipelines with Agentic AI and ML/LLM anomaly detection; and shipped a prompt-tuned production AI chatbot with automated context retrieval, as well as Gemini Vision integration in Karhebti.",
     interests:
-      "I am interested in backend engineering, mobile development, cloud computing, DevOps, software quality, system reliability, and secure delivery practices.",
+      "I am deeply interested in Agentic AI automation, multi-agent orchestration, LLM and Vision API integration, Retrieval-Augmented Generation (RAG), AI code generation and evaluation, AIOps, deep learning, predictive maintenance, and automated software quality assurance.",
   },
   experience: [
     {
-      role: "Part-Time Software Developer",
+      role: "Part-Time Full-Stack & AI Developer",
       company: "WeHackLabs",
       location: "Tunis, Tunisia",
       period: "September 2025 – Present",
       responsibilities: [
-        "I delivered features, tests, and debugging work for client and internal web applications.",
-        "I built a responsive Progressive Web App for desktop and mobile.",
-        "I participated in requirements analysis and prioritisation within an Agile team.",
+        "Built decoupled AI-powered applications and scalable REST APIs (React, Next.js, NestJS) through Agentic AI-assisted code generation workflows.",
+        "Engineered automated agent workflows (Agy, Codex, Claude Code) leveraging custom skills, subagents, and automated code validation.",
+        "Delivered responsive web applications and collaborated in requirements analysis and iterative prioritization within an Agile team.",
       ],
     },
     {
-      role: "Software Engineering Intern",
+      role: "DevOps & AIOps Intern",
       company: "Tunisie Telecom",
       location: "Tunis, Tunisia",
       period: "June 2026 – August 2026",
       responsibilities: [
-        "I built a Flask REST API and dashboard to centralise CI/CD data.",
-        "I automated four GitHub Actions workflows for metrics, anomaly detection, and deployment.",
-        "I created Docker Compose health checks and diagnostic workflows for CI/CD pipelines.",
-        "I automated workflows that saved approximately 15 hours per month.",
+        "Built a Python/Flask CI/CD observability dashboard centralizing logs and impact metrics, reducing incident diagnosis time by 30%.",
+        "Automated 4 GitHub Actions pipelines with Agentic AI and ML/LLM anomaly detection to prevent regressions, saving ~15 hours per month.",
+        "Created Docker Compose health checks and diagnostic workflows to improve CI/CD pipeline reliability.",
       ],
     },
     {
-      role: "Mobile Developer Intern",
+      role: "AI & Mobile Developer Intern",
       company: "ArabSoft",
       location: "Tunis, Tunisia",
       period: "June 2025 – August 2025",
       responsibilities: [
-        "I developed a complete React Native application in two months, from requirements analysis to production.",
-        "I built secure sign-up and login flows.",
-        "I developed a chatbot covering more than five categories.",
-        "I delivered 100% of planned features through iterative development and user feedback.",
+        "Engineered a prompt-tuned AI chatbot powered by a JSON knowledge base with automated context retrieval.",
+        "Developed a complete React Native mobile application with secure sign-up and login flows, delivering the AI assistant in production within 2 months.",
+        "Delivered 100% of planned features through iterative development and user feedback.",
       ],
     },
   ],
@@ -200,29 +228,50 @@ export const portfolioData = {
     },
   ],
   skills: {
+    aiAndAgents: [
+      "Agentic AI Automation",
+      "LLM API Integration",
+      "AI Code Generation & Evaluation",
+      "RAG (Retrieval-Augmented Generation)",
+      "AIOps",
+      "Automated Agent Workflows (Agy, Codex, Claude Code)",
+      "Gemini Vision API",
+      "Prompt Engineering",
+      "ML/LLM Anomaly Detection",
+      "Deep Learning",
+    ],
     programmingLanguages: ["Java", "Python", "TypeScript", "JavaScript", "SQL", "Kotlin", "Swift"],
     backendAndApis: ["Node.js", "NestJS", "Spring Boot", "Flask", "REST APIs", "JWT", "Backend architecture", "API integration"],
     mobileDevelopment: ["React Native", "Flutter", "Kotlin", "Swift", "SwiftUI", "Native Android development", "Native iOS development", "Cross-platform mobile development", "Mobile UI/UX"],
     webDevelopment: ["React", "Next.js", "Symfony", "Progressive Web Applications"],
     databases: ["PostgreSQL", "MongoDB", "MySQL", "SQL data modelling", "Blockchain-oriented medical dossier concepts", "Data integrity and traceability concepts"],
     cicdAndDevops: ["Git", "GitHub Actions", "Docker", "Docker Compose", "Linux", "Jenkins", "CI/CD automation", "Deployment workflows", "Pipeline monitoring", "Diagnostic workflows"],
-    engineeringPractices: ["Testing", "Debugging", "Monitoring", "Agile development", "Requirements analysis", "Iterative development", "Secure authentication"],
+    engineeringPractices: [
+      "Automated Code Validation",
+      "Regression Testing",
+      "CI/CD Pipelines",
+      "Testing",
+      "Debugging",
+      "Monitoring",
+      "Agile development",
+      "Requirements analysis",
+      "Iterative development",
+      "Secure authentication",
+    ],
   },
   cicd: {
-    title: "Improving Software Delivery Through Automation",
+    title: "AIOps, CI/CD & Automated Code Validation",
     description:
-      "I have practical experience improving delivery pipelines through GitHub Actions automation, CI/CD data centralisation, pipeline diagnostics, Docker Compose health checks, monitoring workflows, anomaly detection workflows, testing, and debugging.",
+      "Combining Agentic AI, ML/LLM anomaly detection, and CI/CD automation to catch regressions early, centralize pipeline observability, and validate code quality across delivery pipelines.",
     tunisieTelecomHighlights: [
-      "Flask REST API and dashboard for centralised CI/CD data",
-      "Four automated GitHub Actions workflows",
-      "Metrics automation",
-      "Anomaly detection workflow",
-      "Deployment workflow",
-      "Docker Compose health checks",
-      "Pipeline diagnostic workflows",
+      "Python/Flask CI/CD observability dashboard centralizing logs and impact metrics",
+      "30% reduction in incident diagnosis time",
+      "4 automated GitHub Actions pipelines with Agentic AI & ML/LLM anomaly detection",
+      "Regression prevention and automated deployment workflows",
+      "Docker Compose health checks and pipeline diagnostics",
       "Approximately 15 hours per month saved through automation",
     ],
-    pipelineStages: ["Code", "Tests", "Security / Checks", "Metrics", "Deployment", "Monitoring"],
+    pipelineStages: ["Code", "AI Validation", "Tests", "Anomaly Detection", "Metrics", "Deployment"],
   },
   education: {
     espretEngineering: {
@@ -287,6 +336,30 @@ export const portfolioData = {
         pdfUrl: "/certificates/nvidia.pdf",
         verifyUrl: "https://learn.nvidia.com/certificates?id=-nr04UduTE2Ww6WMwO-jAA",
       },
+      {
+        id: "nvidia-predictive-maintenance",
+        name: "Applications of AI for Predictive Maintenance",
+        issuer: "NVIDIA (Certificate of Competency)",
+        year: "2026",
+        date: "November 6, 2026",
+        credentialId: "-WIs4RDMR-alGpUmvBr1kA",
+        description: "Competency certification in applying AI and machine learning techniques to sensor data, anomaly detection, and predictive maintenance workflows.",
+        image: "/certificates/nvidia-predictive-maintenance.png",
+        pdfUrl: "/certificates/nvidia-predictive-maintenance.pdf",
+        verifyUrl: "https://learn.nvidia.com/certificates?id=-WIs4RDMR-alGpUmvBr1kA",
+      },
+      {
+        id: "nvidia-fundamentals-deep-learning",
+        name: "Fundamentals of Deep Learning",
+        issuer: "NVIDIA (Certificate of Competency)",
+        year: "2026",
+        date: "November 18, 2026",
+        credentialId: "85ZdRC0-QU6h4wsRvlh7Nw",
+        description: "Competency certification in deep learning fundamentals, neural network training, convolutional architectures, and model optimization workflows.",
+        image: "/certificates/nvidia-fundamentals-deep-learning.png",
+        pdfUrl: "/certificates/nvidia-fundamentals-deep-learning.pdf",
+        verifyUrl: "https://learn.nvidia.com/certificates?id=85ZdRC0-QU6h4wsRvlh7Nw",
+      },
     ] as readonly CertificateItem[],
   },
   languages: [
@@ -296,23 +369,25 @@ export const portfolioData = {
   ],
   chatbotKnowledgeBase: {
     generalProfile:
-      "Aziz Ouhibi is a software engineering student at ESPRIT in Ariana, Tunisia. His primary focus is backend development, mobile development, CI/CD, DevOps practices, cloud computing, distributed ledger technology, generative AI, software quality, testing, debugging, and monitoring. He holds certifications from AWS (Certified Cloud Practitioner), Hedera (HCDA & HCF), and NVIDIA (Generative AI with Diffusion Models).",
+      "Aziz Ouhibi is a software engineering student at ESPRIT in Ariana, Tunisia specializing in Agentic AI, Automated Code Validation, AIOps, and AI-powered software engineering. He combines full-stack, mobile, and CI/CD engineering with LLM/RAG integrations, multi-agent workflows (Agy, Codex, Claude Code), and ML/LLM anomaly detection. He holds certifications from AWS (Certified Cloud Practitioner), Hedera (HCDA & HCF), and NVIDIA (Generative AI with Diffusion Models, Applications of AI for Predictive Maintenance, and Fundamentals of Deep Learning).",
+    ai:
+      "Aziz specializes in Agentic AI automation, LLM & Vision API integration, RAG, AI code generation and evaluation, AIOps, and automated code validation. He has engineered automated agent workflows (Agy, Codex, Claude Code) with custom skills and subagents at WeHackLabs, automated 4 GitHub Actions pipelines with Agentic AI and ML/LLM anomaly detection at Tunisie Telecom, shipped a prompt-tuned AI chatbot with JSON knowledge base context retrieval at ArabSoft, and integrated the Gemini Vision API into Karhebti.",
     certifications:
-      "Aziz holds four professional certifications earned in 2026: 1) AWS Certified Cloud Practitioner (validates foundational cloud architecture, security, and services). 2) Hedera Certified Developer Associate - HCDA (issued Oct 25, 2026, validating smart contracts, consensus service, token service, and dApp engineering on Hedera). 3) Hedera Certified Foundation - HCF (issued Oct 24, 2026, validating distributed ledger principles, hashgraph consensus, and Hedera network architecture). 4) NVIDIA Generative AI with Diffusion Models (Certificate of Competency, issued Oct 28, 2026, ID: -nr04UduTE2Ww6WMwO-jAA, validating diffusion probabilistic models, conditioning, and generative AI pipelines).",
+      "Aziz holds six professional certifications earned in 2026: 1) AWS Certified Cloud Practitioner (validates foundational cloud architecture, security, and services). 2) Hedera Certified Developer Associate - HCDA (issued Oct 25, 2026, validating smart contracts, consensus service, token service, and dApp engineering on Hedera). 3) Hedera Certified Foundation - HCF (issued Oct 24, 2026, validating distributed ledger principles, hashgraph consensus, and Hedera network architecture). 4) NVIDIA Generative AI with Diffusion Models (Certificate of Competency, issued Oct 28, 2026, ID: -nr04UduTE2Ww6WMwO-jAA, validating diffusion probabilistic models, conditioning, and generative AI pipelines). 5) NVIDIA Applications of AI for Predictive Maintenance (Certificate of Competency, issued Nov 6, 2026, ID: -WIs4RDMR-alGpUmvBr1kA, validating AI and ML workflows for sensor data, anomaly detection, and predictive maintenance). 6) NVIDIA Fundamentals of Deep Learning (Certificate of Competency, issued Nov 18, 2026, ID: 85ZdRC0-QU6h4wsRvlh7Nw, validating neural network training, deep learning fundamentals, and model optimization).",
     hedera:
       "Aziz earned two Hedera certifications in October 2026: Hedera Certified Developer Associate (HCDA, issued Oct 25, 2026) demonstrating practical dApp and smart contract development skills, and Hedera Certified Foundation (HCF, issued Oct 24, 2026) validating comprehensive knowledge of the Hedera network, hashgraph consensus, and token services.",
     nvidia:
-      "Aziz holds the NVIDIA Certificate of Competency in Generative AI with Diffusion Models (issued October 28, 2026, Certification ID: -nr04UduTE2Ww6WMwO-jAA). This certification demonstrates hands-on competence with diffusion architectures, denoising models, conditioning, and image synthesis workflows.",
+      "Aziz holds three NVIDIA Certificates of Competency earned in 2026: 1) Generative AI with Diffusion Models (issued Oct 28, 2026, ID: -nr04UduTE2Ww6WMwO-jAA) covering diffusion architectures, denoising models, conditioning, and image synthesis workflows; 2) Applications of AI for Predictive Maintenance (issued Nov 6, 2026, ID: -WIs4RDMR-alGpUmvBr1kA) covering AI/ML techniques for anomaly detection and predictive maintenance; and 3) Fundamentals of Deep Learning (issued Nov 18, 2026, ID: 85ZdRC0-QU6h4wsRvlh7Nw) covering deep learning foundations, neural network training, and model optimization.",
     wehacklabs:
-      "Aziz has worked as a Part-Time Software Developer at WeHackLabs in Tunis, Tunisia since September 2025. His work includes feature delivery, testing, debugging, building a responsive Progressive Web App, requirements analysis, prioritisation, and Agile collaboration.",
+      "Aziz works as a Part-Time Full-Stack & AI Developer at WeHackLabs in Tunis, Tunisia (September 2025–Present). He builds decoupled AI-powered applications and scalable REST APIs (React, Next.js, NestJS) through Agentic AI-assisted code generation workflows, and engineers automated agent workflows (Agy, Codex, Claude Code) leveraging custom skills, subagents, and automated code validation.",
     tunisietelecom:
-      "Aziz was a Software Engineering Intern at Tunisie Telecom in Tunis, Tunisia from June 2026 to August 2026. He built a Flask REST API and dashboard to centralise CI/CD data. He automated four GitHub Actions workflows for metrics, anomaly detection, and deployment. He also created Docker Compose health checks and diagnostic workflows for CI/CD pipelines. These automated workflows saved approximately 15 hours per month.",
+      "Aziz was a DevOps & AIOps Intern at Tunisie Telecom in Tunis, Tunisia (June 2026–August 2026). He built a Python/Flask CI/CD observability dashboard centralizing logs and impact metrics that reduced incident diagnosis time by 30%, and automated 4 GitHub Actions pipelines with Agentic AI and ML/LLM anomaly detection to prevent regressions—saving ~15 hours per month.",
     ciCdAiAnomaly:
-      "The CI/CD AI Anomaly Detection project is an AI-powered DevOps tool developed during Aziz's internship at Tunisie Telecom. It monitors CI/CD pipeline logs, detects anomalies using machine learning (Isolation Forest), and identifies failure patterns before they become recurring issues. It includes a Flask web dashboard, REST API, automated GitHub Actions workflows, and is Docker and Kubernetes ready. It saved approximately 15 hours per month through automation.",
+      "The CI/CD AI Anomaly Detection project is an AIOps tool developed during Aziz's internship at Tunisie Telecom. It centralizes CI/CD pipeline logs and impact metrics in a Python/Flask observability dashboard (reducing incident diagnosis time by 30%), detects anomalies using ML/LLM and Isolation Forest models across 4 automated GitHub Actions pipelines, and saves ~15 hours per month.",
     arabsoft:
-      "Aziz was a Mobile Developer Intern at ArabSoft in Tunis, Tunisia from June 2025 to August 2025. He developed a complete React Native application in two months, from requirements through production. He implemented secure sign-up and login flows, built a chatbot covering more than five categories, and delivered 100% of planned features through iterative development and user feedback.",
+      "Aziz was an AI & Mobile Developer Intern at ArabSoft in Tunis, Tunisia (June 2025–August 2025). He engineered a prompt-tuned AI chatbot powered by a JSON knowledge base with automated context retrieval, and delivered the React Native assistant with secure authentication in production within 2 months.",
     karhebti:
-      "Karhebti is a cross-platform car management and maintenance application developed from November 2025 to February 2026. It supports Android and iOS. Aziz used Kotlin for Android, Swift and SwiftUI for iOS, NestJS for the backend, MongoDB for the database, JWT for authentication, and REST APIs. The project includes vehicle tracking, maintenance management, garage-related workflows, document management, authentication, and more than 15 REST endpoints.",
+      "Karhebti is an AI cross-platform vehicle management and maintenance app (Android Kotlin, iOS SwiftUI, NestJS, MongoDB, Gemini API) developed from November 2025 to February 2026. Aziz built the native Android/iOS apps and decoupled NestJS backend (15+ REST endpoints) using Agentic AI code generation, and integrated the Gemini Vision API for automated vehicle model recognition.",
     vetaiAnimalia:
       "VetAI / Animalia is a veterinary platform for veterinarians and pet owners developed from February 2026 to June 2026. Aziz used Flutter, NestJS, Next.js, PostgreSQL, Docker, and REST APIs. It includes appointments, pet-care workflows, veterinarian and pet-owner interactions, authentication, scheduling, notifications, and more than 15 PostgreSQL-backed REST endpoints.",
     blockchain:
@@ -322,34 +397,35 @@ export const portfolioData = {
     planvent:
       "Planvent is an event management platform developed from January 2025 to June 2025. Aziz used Symfony, Java, Spring Boot, MySQL, Docker, REST APIs, and JWT. It includes web and desktop solutions for events, vendors, booking workflows, role-based JWT access control, REST APIs, and MySQL data models.",
     skills: {
+      aiAndAgents: "Agentic AI Automation, LLM API Integration, AI Code Generation & Evaluation, RAG, AIOps, Gemini Vision API, Automated Agent Workflows (Agy, Codex, Claude Code), Deep Learning.",
       programming: "Java, Python, TypeScript, JavaScript, SQL, Kotlin, Swift.",
       backend: "Node.js, NestJS, Spring Boot, Flask, REST APIs, JWT.",
       webMobile: "React, Next.js, React Native, Flutter, Kotlin, Swift, SwiftUI, Symfony.",
       databases: "PostgreSQL, MongoDB, MySQL.",
       devops: "Git, GitHub Actions, Docker, Docker Compose, Linux, Jenkins, CI/CD automation, pipeline monitoring, diagnostic workflows.",
-      practices: "Testing, debugging, monitoring, Agile development, requirements analysis, iterative development, secure authentication.",
+      practices: "Automated Code Validation, Regression Testing, CI/CD Pipelines, Testing, Debugging, Monitoring, Agile development.",
     },
     education:
-      "I am enrolled in the Engineering Cycle, Software Engineering Specialization, at ESPRIT in Ariana, Tunisia, from September 2024 to present. He completed the Preparatory Cycle, Software Engineering Specialization, at ESPRIT from September 2022 to June 2024. He earned a Baccalaureate in Computer Science from Lycée de Jendouba in 2022. Relevant coursework includes Software Architecture, Distributed Systems, Cloud Computing, and DevOps.",
+      "Aziz is enrolled in the Engineering Cycle, Software Engineering Specialization, at ESPRIT in Ariana, Tunisia (September 2024 – Present), after completing the Preparatory Cycle in Software Engineering at ESPRIT (September 2022 – June 2024). He earned a Baccalaureate in Computer Science from Lycée de Jendouba in 2022. Relevant coursework includes Software Architecture, Distributed Systems, Cloud Computing, and DevOps.",
     languages: "Arabic is Aziz's native language. French is fluent. English is fluent.",
     contact: "Email: ouhibi.aziz@esprit.tn\nPhone: +216 93 177 115\nLocation: Ariana, Tunisia\nGitHub: https://github.com/azizwhibi\nLinkedIn: https://www.linkedin.com/in/azizouhibi/",
     suggestedQuestions: [
       "Who is Aziz Ouhibi?",
+      "What is Aziz's Agentic AI experience?",
       "What technologies does Aziz use?",
-      "Tell me about Aziz's CI/CD experience.",
+      "Tell me about Aziz's CI/CD and AIOps experience.",
       "What did Aziz build at Tunisie Telecom?",
+      "What did Aziz build at WeHackLabs?",
       "What is the CI/CD AI Anomaly Detection project?",
-      "What mobile apps has Aziz developed?",
+      "What did Aziz build at ArabSoft?",
       "What is Karhebti?",
       "What is VetAI / Animalia?",
       "Does Aziz have blockchain experience?",
-      "What did Aziz do with blockchain in VetAI?",
       "What backend technologies does Aziz use?",
       "Is Aziz AWS certified?",
       "What certifications does Aziz have?",
+      "Tell me about Aziz's NVIDIA AI certifications.",
       "Tell me about Aziz's Hedera certifications.",
-      "Tell me about Aziz's NVIDIA AI certification.",
-      "What did Aziz build at ArabSoft?",
       "How can I contact Aziz?",
     ],
   },

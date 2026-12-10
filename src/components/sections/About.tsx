@@ -19,7 +19,7 @@ export function About() {
               <div className="relative w-48 h-48 rounded-2xl overflow-hidden border border-white/10 mb-4 shadow-xl shadow-blue-600/10">
                 <Image
                   src="/aziz.png"
-                  alt="Aziz - Software Engineer"
+                  alt="Aziz Ouhibi - Agentic AI & Software Quality Engineer"
                   width={200}
                   height={200}
                   className="object-cover w-full h-full"
@@ -27,7 +27,7 @@ export function About() {
                 />
               </div>
               <h3 className="text-lg font-semibold text-white">{portfolioData.name}</h3>
-              <p className="text-blue-400 text-sm">{portfolioData.title}</p>
+              <p className="text-blue-400 text-sm text-center">{portfolioData.title}</p>
               <p className="text-gray-500 text-xs mt-1">{portfolioData.location}</p>
             </div>
           </BlurFade>

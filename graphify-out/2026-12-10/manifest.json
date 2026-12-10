@@ -1,0 +1,404 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1796910086.13641,
+    "seen": 1796927510.7916834,
+    "ast_hash": "38062998dc75fedebd52be05ec60d179",
+    "semantic_hash": ""
+  },
+  "eslint.config.mjs": {
+    "mtime": 1796910086.1648743,
+    "seen": 1796927510.791691,
+    "ast_hash": "7033af0ac9b9c7dc88f2b8535932a687",
+    "semantic_hash": ""
+  },
+  "next.config.ts": {
+    "mtime": 1796910086.752354,
+    "seen": 1796927510.7916942,
+    "ast_hash": "025f4fcb6024b3524d19492cf7ce54a2",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1796910086.7603877,
+    "seen": 1796927510.7916958,
+    "ast_hash": "d9bbf164cb9ff44a932c14dd4c88d3b1",
+    "semantic_hash": ""
+  },
+  "postcss.config.mjs": {
+    "mtime": 1796910086.7614965,
+    "seen": 1796927510.7916977,
+    "ast_hash": "481fac0fdecd70e1821cc30b86030c1a",
+    "semantic_hash": ""
+  },
+  "src/app/api/chat/route.ts": {
+    "mtime": 1796927457.6444764,
+    "seen": 1796927510.7916992,
+    "ast_hash": "a73a6f64e18774b14bf9d13a899c6278",
+    "semantic_hash": ""
+  },
+  "src/app/layout.tsx": {
+    "mtime": 1796910087.1146743,
+    "seen": 1796927510.7917008,
+    "ast_hash": "642637020619e89ce522a0762ad28895",
+    "semantic_hash": ""
+  },
+  "src/app/page.tsx": {
+    "mtime": 1796910087.1156723,
+    "seen": 1796927510.7917025,
+    "ast_hash": "63e92302f54806f76b4aa6f2df93ddd6",
+    "semantic_hash": ""
+  },
+  "src/components/chatbot/Chatbot.tsx": {
+    "mtime": 1796910087.136122,
+    "seen": 1796927510.7917044,
+    "ast_hash": "15cfbe4cf91f54faa3a3ad5905beebf5",
+    "semantic_hash": ""
+  },
+  "src/components/sections/About.tsx": {
+    "mtime": 1796910087.1401765,
+    "seen": 1796927510.791706,
+    "ast_hash": "4120e9e71fe222363631a7b88d63cb93",
+    "semantic_hash": ""
+  },
+  "src/components/sections/CICD.tsx": {
+    "mtime": 1796910087.1411457,
+    "seen": 1796927510.7917078,
+    "ast_hash": "127d4726c20461d754d5de3a708ce25a",
+    "semantic_hash": ""
+  },
+  "src/components/sections/Contact.tsx": {
+    "mtime": 1796910087.143107,
+    "seen": 1796927510.7917094,
+    "ast_hash": "8d1d523c8a69cfaaa52c09076b23705b",
+    "semantic_hash": ""
+  },
+  "src/components/sections/Education.tsx": {
+    "mtime": 1796910087.144837,
+    "seen": 1796927510.7917106,
+    "ast_hash": "c097d6dc17ce4a4d51eba60c3d203245",
+    "semantic_hash": ""
+  },
+  "src/components/sections/Experience.tsx": {
+    "mtime": 1796910087.1486166,
+    "seen": 1796927510.7917123,
+    "ast_hash": "71704268016d84c310ffdac1c8b270eb",
+    "semantic_hash": ""
+  },
+  "src/components/sections/Footer.tsx": {
+    "mtime": 1796910087.149642,
+    "seen": 1796927510.7917135,
+    "ast_hash": "43b4bf857d2d460b4b15bfedf2630d81",
+    "semantic_hash": ""
+  },
+  "src/components/sections/Hero.tsx": {
+    "mtime": 1796910769.5024219,
+    "seen": 1796927510.791715,
+    "ast_hash": "3c74f5319b783283cc898dc431b43c0a",
+    "semantic_hash": ""
+  },
+  "src/components/sections/Navigation.tsx": {
+    "mtime": 1796910087.153761,
+    "seen": 1796927510.7917163,
+    "ast_hash": "0725f7bba682b060bb181062141ea26e",
+    "semantic_hash": ""
+  },
+  "src/components/sections/Projects.tsx": {
+    "mtime": 1796910087.1567295,
+    "seen": 1796927510.791718,
+    "ast_hash": "1c8f507b2f5f8a83d48756aa1218191f",
+    "semantic_hash": ""
+  },
+  "src/components/sections/Skills.tsx": {
+    "mtime": 1796910087.1583245,
+    "seen": 1796927510.7917192,
+    "ast_hash": "2a4777b984ea3e86bd309e84fba5096b",
+    "semantic_hash": ""
+  },
+  "src/components/ui/Icons.tsx": {
+    "mtime": 1796910087.1600935,
+    "seen": 1796927510.7917204,
+    "ast_hash": "25db1fc2193a2bcf5f25a10a27e013e6",
+    "semantic_hash": ""
+  },
+  "src/components/ui/blur-fade.tsx": {
+    "mtime": 1796910087.1611102,
+    "seen": 1796927510.7917233,
+    "ast_hash": "f8f5cf555a4d388609803ffbf4e7996c",
+    "semantic_hash": ""
+  },
+  "src/components/ui/dot-pattern.tsx": {
+    "mtime": 1796910087.1620905,
+    "seen": 1796927510.7917244,
+    "ast_hash": "a7406bfbcf4083350d65b612e14c1b03",
+    "semantic_hash": ""
+  },
+  "src/lib/chatbot-engine.ts": {
+    "mtime": 1796927457.5320158,
+    "seen": 1796927510.791726,
+    "ast_hash": "a1e3998e8998110f0f4fe3dededaa872",
+    "semantic_hash": ""
+  },
+  "src/lib/markdown-loader.ts": {
+    "mtime": 1796910087.38713,
+    "seen": 1796927510.7917273,
+    "ast_hash": "56e707f8fc631c13e30054301685d0e7",
+    "semantic_hash": ""
+  },
+  "src/lib/portfolio-data.ts": {
+    "mtime": 1796927457.410496,
+    "seen": 1796927510.791729,
+    "ast_hash": "7b6ab04c3d44524ae4102ac03b1432a1",
+    "semantic_hash": ""
+  },
+  "src/lib/utils.ts": {
+    "mtime": 1796910087.3891368,
+    "seen": 1796927510.7917302,
+    "ast_hash": "6e7a2d4f1fa6b69ad722be7d66f8d57f",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1796910087.3976645,
+    "seen": 1796927510.7917316,
+    "ast_hash": "0a2f4ed9289b65cd3feb4fb4ab3a4fcd",
+    "semantic_hash": ""
+  },
+  ".claude/CLAUDE.md": {
+    "mtime": 1796910086.1338985,
+    "seen": 1796927510.7917333,
+    "ast_hash": "c232166e6492ba1ed955030b16979b05",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1796910086.161865,
+    "seen": 1796927510.7917345,
+    "ast_hash": "3ad29ed1c7e1970f724e872fcffc4909",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1796910086.1628797,
+    "seen": 1796927510.7917364,
+    "ast_hash": "b0517ee048d45b5cd5463430230eb52f",
+    "semantic_hash": "b0517ee048d45b5cd5463430230eb52f"
+  },
+  "README.md": {
+    "mtime": 1796910086.1638744,
+    "seen": 1796927510.7917378,
+    "ast_hash": "9162add00befbcdb432430f405c4ad8d",
+    "semantic_hash": ""
+  },
+  "src/projects desc/arabsoft.md": {
+    "mtime": 1796910087.3911297,
+    "seen": 1796927510.7917395,
+    "ast_hash": "bbe5c1a2f790d90118f0daa4719dd1dd",
+    "semantic_hash": ""
+  },
+  "src/projects desc/karhebti android.md": {
+    "mtime": 1796910087.3921323,
+    "seen": 1796927510.791741,
+    "ast_hash": "d37f3fb5e0aec4e7cebe8dbd00e737a6",
+    "semantic_hash": ""
+  },
+  "src/projects desc/karhebti backend.md": {
+    "mtime": 1796910087.392648,
+    "seen": 1796927510.7917423,
+    "ast_hash": "18be0f4795ff41041f17ef53dc973c53",
+    "semantic_hash": ""
+  },
+  "src/projects desc/karhebti ios.md": {
+    "mtime": 1796910087.393666,
+    "seen": 1796927510.7917435,
+    "ast_hash": "30fcc5a7acb2ed5af6221a041695f196",
+    "semantic_hash": ""
+  },
+  "src/projects desc/tunisie_telecom.md": {
+    "mtime": 1796910087.3946679,
+    "seen": 1796927510.7917447,
+    "ast_hash": "3fe62698c70ed0d50e6f9345f39ba86e",
+    "semantic_hash": ""
+  },
+  "src/projects desc/vet_contract.md": {
+    "mtime": 1796910087.3956628,
+    "seen": 1796927510.7917461,
+    "ast_hash": "c78acd0ddb5524353bf804919fe1ce71",
+    "semantic_hash": ""
+  },
+  "src/components/ui/TechIcons.tsx": {
+    "mtime": 1796910087.1611102,
+    "seen": 1796927510.791722,
+    "ast_hash": "92cfd40de9a9ebc6a982e1f31b6357a3",
+    "semantic_hash": ""
+  },
+  "public/certificates/hcda.pdf": {
+    "mtime": 1796910086.8430986,
+    "seen": 1796927510.7917485,
+    "ast_hash": "7a491237e5cdf27545122a036bf70588",
+    "semantic_hash": ""
+  },
+  "public/certificates/hcf.pdf": {
+    "mtime": 1796910086.9917467,
+    "seen": 1796927510.7917511,
+    "ast_hash": "e8630cb0aa7cf52ecb5087b09496a187",
+    "semantic_hash": ""
+  },
+  "public/certificates/nvidia.pdf": {
+    "mtime": 1796910087.082824,
+    "seen": 1796927510.791756,
+    "ast_hash": "e4f467d4f80057ce6996fc98bc4ded54",
+    "semantic_hash": ""
+  },
+  "src/My Learning _ NVIDIA.pdf": {
+    "mtime": 1796910087.1012962,
+    "seen": 1796927510.7917602,
+    "ast_hash": "e4f467d4f80057ce6996fc98bc4ded54",
+    "semantic_hash": ""
+  },
+  "src/hcda.pdf": {
+    "mtime": 1796910087.2211497,
+    "seen": 1796927510.7917666,
+    "ast_hash": "7a491237e5cdf27545122a036bf70588",
+    "semantic_hash": ""
+  },
+  "src/hcf.pdf": {
+    "mtime": 1796910087.32639,
+    "seen": 1796927510.7917678,
+    "ast_hash": "e8630cb0aa7cf52ecb5087b09496a187",
+    "semantic_hash": ""
+  },
+  "public/aziz.png": {
+    "mtime": 1796910086.786594,
+    "seen": 1796927510.7917693,
+    "ast_hash": "90814a0300ec384c69f574af7839a154",
+    "semantic_hash": ""
+  },
+  "public/certificates/hcda.png": {
+    "mtime": 1796910086.929909,
+    "seen": 1796927510.7917707,
+    "ast_hash": "0059ae0e3a3f9485cbcb950323b41b5c",
+    "semantic_hash": ""
+  },
+  "public/certificates/hcf.png": {
+    "mtime": 1796910087.0783167,
+    "seen": 1796927510.7917721,
+    "ast_hash": "5a0772d6b1b1e940a0ef684c058950fc",
+    "semantic_hash": ""
+  },
+  "public/certificates/nvidia.png": {
+    "mtime": 1796910087.092204,
+    "seen": 1796927510.7917771,
+    "ast_hash": "a84d8945eebda33fef27088067f04334",
+    "semantic_hash": ""
+  },
+  "public/file.svg": {
+    "mtime": 1796910087.0932946,
+    "seen": 1796927510.7917812,
+    "ast_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71",
+    "semantic_hash": ""
+  },
+  "public/globe.svg": {
+    "mtime": 1796910087.0943048,
+    "seen": 1796927510.7917826,
+    "ast_hash": "2aaafa6a49b6563925fe440891e32717",
+    "semantic_hash": ""
+  },
+  "public/next.svg": {
+    "mtime": 1796910087.095297,
+    "seen": 1796927510.791784,
+    "ast_hash": "8e061864f388b47f33a1c3780831193e",
+    "semantic_hash": ""
+  },
+  "public/vercel.svg": {
+    "mtime": 1796910087.0962985,
+    "seen": 1796927510.7917852,
+    "ast_hash": "c0af2f507b369b085b35ef4bbe3bcf1e",
+    "semantic_hash": ""
+  },
+  "public/window.svg": {
+    "mtime": 1796910087.097314,
+    "seen": 1796927510.7917867,
+    "ast_hash": "a2760511c65806022ad20adf74370ff3",
+    "semantic_hash": ""
+  },
+  "src/aziz.png": {
+    "mtime": 1796910087.1344233,
+    "seen": 1796927510.791788,
+    "ast_hash": "90814a0300ec384c69f574af7839a154",
+    "semantic_hash": ""
+  },
+  "src/esprit.jpg": {
+    "mtime": 1796910087.1630635,
+    "seen": 1796927510.7917893,
+    "ast_hash": "d809cfc8fa9a64344225ef1b3eb5cff1",
+    "semantic_hash": ""
+  },
+  "public/certificates/nvidia-fundamentals-deep-learning.pdf": {
+    "mtime": 1795002448.3807704,
+    "seen": 1796927510.791753,
+    "ast_hash": "ad6a0a14e0f228fca910395cc5975c72",
+    "semantic_hash": ""
+  },
+  "public/certificates/nvidia-predictive-maintenance.pdf": {
+    "mtime": 1793969412.7497678,
+    "seen": 1796927510.7917545,
+    "ast_hash": "182a0670c2e4731ead7744b4e952ea3b",
+    "semantic_hash": ""
+  },
+  "public/cv/aziz_cv.pdf": {
+    "mtime": 1796808877.5038059,
+    "seen": 1796927510.7917576,
+    "ast_hash": "d05d7a5a306dd572dd97bca20287adf6",
+    "semantic_hash": ""
+  },
+  "public/cv/aziz_resume.pdf": {
+    "mtime": 1796808941.323104,
+    "seen": 1796927510.7917588,
+    "ast_hash": "3c3dd0eb2d389256df1bf11b77cce59b",
+    "semantic_hash": ""
+  },
+  "src/ai for predictive maintenance.pdf": {
+    "mtime": 1793969412.7497678,
+    "seen": 1796927510.7917614,
+    "ast_hash": "182a0670c2e4731ead7744b4e952ea3b",
+    "semantic_hash": ""
+  },
+  "src/aziz_cv.pdf": {
+    "mtime": 1796808877.5038059,
+    "seen": 1796927510.7917626,
+    "ast_hash": "d05d7a5a306dd572dd97bca20287adf6",
+    "semantic_hash": ""
+  },
+  "src/aziz_resume.pdf": {
+    "mtime": 1796808941.323104,
+    "seen": 1796927510.791764,
+    "ast_hash": "3c3dd0eb2d389256df1bf11b77cce59b",
+    "semantic_hash": ""
+  },
+  "src/fundementals of deep learning.pdf": {
+    "mtime": 1795002448.3807704,
+    "seen": 1796927510.791765,
+    "ast_hash": "ad6a0a14e0f228fca910395cc5975c72",
+    "semantic_hash": ""
+  },
+  "public/certificates/nvidia-fundamentals-deep-learning.png": {
+    "mtime": 1796927436.8802016,
+    "seen": 1796927510.7917738,
+    "ast_hash": "c05a0c8d673a7c094e5796236b8174d0",
+    "semantic_hash": ""
+  },
+  "public/certificates/nvidia-predictive-maintenance.png": {
+    "mtime": 1796927437.309902,
+    "seen": 1796927510.7917752,
+    "ast_hash": "3e76830066054a70b5d5b59c16f12af5",
+    "semantic_hash": ""
+  },
+  "public/cv/aziz_cv.png": {
+    "mtime": 1796910643.4590874,
+    "seen": 1796927510.7917786,
+    "ast_hash": "9e1cb02d52d27ac062666f7629c3907f",
+    "semantic_hash": ""
+  },
+  "public/cv/aziz_resume.png": {
+    "mtime": 1796910644.7936683,
+    "seen": 1796927510.7917798,
+    "ast_hash": "62706c40f153897c96bc8ac54e332408",
+    "semantic_hash": ""
+  }
+}

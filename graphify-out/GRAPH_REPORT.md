@@ -1,17 +1,17 @@
-# Graph Report - testtest  (2026-10-29)
+# Graph Report - portfolio  (2026-12-10)
 
 ## Corpus Check
-- 38 files · ~274,579 words
+- 38 files · ~314,863 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 1, .ico 1, .css 1)
 
 ## Summary
-- 181 nodes · 316 edges · 20 communities (13 shown, 7 thin omitted)
+- 182 nodes · 317 edges · 19 communities (12 shown, 7 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c792e22e`
+- Built from commit: `143056aa`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,7 +23,6 @@
 - Development Dependencies
 - Next.js Framework & API
 - Core Dependencies
-- Hero.tsx
 - Karhebti Platform
 - Projects.tsx
 - npm Scripts
@@ -40,22 +39,22 @@
 4. `Home()` - 13 edges
 5. `GithubIcon()` - 11 edges
 6. `lucide-react` - 10 edges
-7. `portfolioData` - 10 edges
-8. `react` - 9 edges
+7. `react` - 10 edges
+8. `portfolioData` - 10 edges
 9. `next` - 7 edges
 10. `scripts` - 6 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Home()` --calls--> `Footer()`  [EXTRACTED]
-  src/app/page.tsx → src/components/sections/Footer.tsx
-- `Home()` --calls--> `Navigation()`  [EXTRACTED]
-  src/app/page.tsx → src/components/sections/Navigation.tsx
 - `Home()` --calls--> `loadProjects()`  [EXTRACTED]
   src/app/page.tsx → src/lib/markdown-loader.ts
-- `Contact()` --calls--> `GithubIcon()`  [EXTRACTED]
-  src/components/sections/Contact.tsx → src/components/ui/Icons.tsx
-- `Hero()` --calls--> `GithubIcon()`  [EXTRACTED]
-  src/components/sections/Hero.tsx → src/components/ui/Icons.tsx
+- `Navigation()` --calls--> `cn()`  [EXTRACTED]
+  src/components/sections/Navigation.tsx → src/lib/utils.ts
+- `ProjectCard()` --calls--> `GithubIcon()`  [EXTRACTED]
+  src/components/sections/Projects.tsx → src/components/ui/Icons.tsx
+- `SkillGrid()` --calls--> `TechIcon()`  [EXTRACTED]
+  src/components/sections/Skills.tsx → src/components/ui/TechIcons.tsx
+- `DotPattern()` --calls--> `cn()`  [EXTRACTED]
+  src/components/ui/dot-pattern.tsx → src/lib/utils.ts
 
 ## Import Cycles
 - None detected.
@@ -63,11 +62,11 @@
 ## Hyperedges (group relationships)
 - **Karhebti Platform** — src_projects_desc_karhebti_android_karhebti_android, src_projects_desc_karhebti_backend_karhebti_backend, src_projects_desc_karhebti_ios_karhebti_ios [INFERRED 0.95]
 
-## Communities (20 total, 7 thin omitted)
+## Communities (19 total, 7 thin omitted)
 
 ### Community 0 - "UI Components & Sections"
-Cohesion: 0.18
-Nodes (20): framer-motion, Home(), Chatbot(), Message, About(), CICD(), Contact(), FormErrors (+12 more)
+Cohesion: 0.15
+Nodes (28): framer-motion, lucide-react, react, Home(), Chatbot(), Message, About(), CICD() (+20 more)
 
 ### Community 1 - "markdown-loader.ts"
 Cohesion: 0.43
@@ -93,17 +92,13 @@ Nodes (8): nextConfig, groq-sdk, next, buildSystemPrompt(), POST(), geistMono, g
 Cohesion: 0.18
 Nodes (11): dependencies, clsx, framer-motion, gray-matter, groq-sdk, lucide-react, next, react (+3 more)
 
-### Community 8 - "Hero.tsx"
-Cohesion: 0.27
-Nodes (9): lucide-react, react, Footer(), Navigation(), navLinks, DotPattern(), DotPatternProps, GithubIcon() (+1 more)
-
 ### Community 9 - "Karhebti Platform"
 Cohesion: 0.25
 Nodes (8): Karhebti Android, Material Design 3, MVVM Architecture, Karhebti Backend, MongoDB, NestJS, Karhebti iOS, SwiftUI
 
 ### Community 10 - "Projects.tsx"
-Cohesion: 0.19
-Nodes (11): clsx, react-icons, tailwind-merge, categories, ProjectCard(), ProjectCardProps, SkillGrid(), cn() (+3 more)
+Cohesion: 0.16
+Nodes (13): clsx, react-icons, tailwind-merge, categories, ProjectCard(), ProjectCardProps, DotPattern(), DotPatternProps (+5 more)
 
 ### Community 11 - "npm Scripts"
 Cohesion: 0.33
@@ -129,13 +124,13 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.107) - this node is a cross-community bridge._
 - **What connects `gray-matter`, `react-dom`, `@tailwindcss/postcss` to the rest of the system?**
   _20 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `UI Components & Sections` be split into smaller, more focused modules?**
+  _Cohesion score 0.14839424141749724 - nodes in this community are weakly interconnected._
+- **Why does `next` connect `Next.js Framework & API` to `UI Components & Sections`, `Dependencies & Linting`?**
+  _High betweenness centrality (0.100) - this node is a cross-community bridge._
 - **Should `Dependencies & Linting` be split into smaller, more focused modules?**
   _Cohesion score 0.10144927536231885 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `Next.js Framework & API` to `UI Components & Sections`, `Hero.tsx`, `Dependencies & Linting`?**
-  _High betweenness centrality (0.101) - this node is a cross-community bridge._
+- **Why does `framer-motion` connect `UI Components & Sections` to `Dependencies & Linting`, `Projects.tsx`?**
+  _High betweenness centrality (0.093) - this node is a cross-community bridge._
 - **Should `TypeScript Configuration` be split into smaller, more focused modules?**
   _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
-- **Why does `framer-motion` connect `UI Components & Sections` to `Hero.tsx`, `Dependencies & Linting`, `Projects.tsx`?**
-  _High betweenness centrality (0.094) - this node is a cross-community bridge._
-- **Should `Development Dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
