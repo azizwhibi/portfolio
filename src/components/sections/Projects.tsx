@@ -1,139 +1,146 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { BlurFade } from "@/components/ui/blur-fade";
-import { ExternalLink, Search, Filter, ChevronDown, ChevronUp } from "lucide-react";
+import { useMemo, useState, type CSSProperties } from "react";
+import { ChevronDown, ChevronUp, ExternalLink, RotateCcw, Search } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
-import { Project } from "@/lib/markdown-loader";
-import { TechIcon } from "@/components/ui/TechIcons";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { TechGlyph } from "@/components/ui/TechIcons";
+import type { Project } from "@/lib/markdown-loader";
+import { cn } from "@/lib/utils";
 
-const categories = ["All", "Mobile", "Backend", "DevOps", "AI/AIOps", "Testing", "Security", "Cloud"];
+const categories = [
+  "All",
+  "Mobile",
+  "Backend",
+  "Backend and Mobile",
+  "AI/AIOps",
+  "Security",
+  "DevOps",
+  "Testing",
+  "Cloud",
+];
+
+const CATEGORY_COLORS: Record<string, string> = {
+  Mobile: "#d97706",
+  Backend: "#059669",
+  "Backend and Mobile": "#2563eb",
+  "AI/AIOps": "#db2777",
+  Security: "#7c3aed",
+  DevOps: "#0f766e",
+  Testing: "#4f46e5",
+  Cloud: "#0284c7",
+};
+
+function cleanTechName(tech: string): string {
+  return tech
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\[([^\]]+)\]/g, "$1")
+    .trim();
+}
+
+function projectGlyph(title: string): string {
+  const stopWords = new Set(["the", "a", "an", "and", "of", "for", "with"]);
+  const words = title
+    .replace(/[^a-zA-Z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((word) => word.length > 0 && !stopWords.has(word.toLowerCase()));
+  if (words.length === 0) return "PR";
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return `${words[0][0]}${words[1][0]}`.toUpperCase();
+}
 
 interface ProjectCardProps {
   project: Project;
   index: number;
+  total: number;
   isExpanded: boolean;
   onToggle: () => void;
 }
 
-function ProjectCard({ project, index, isExpanded, onToggle }: ProjectCardProps) {
-  const visibleTechs = isExpanded ? project.technologies : project.technologies.slice(0, 3);
-  const hiddenCount = project.technologies.length - (isExpanded ? project.technologies.length : 3);
+function ProjectCard({ project, index, total, isExpanded, onToggle }: ProjectCardProps) {
+  const technologies = useMemo(() => {
+    const cleaned = project.technologies.map(cleanTechName).filter((tech) => tech.length > 0);
+    return Array.from(new Set(cleaned));
+  }, [project.technologies]);
+
+  const visibleTechs = isExpanded ? technologies : technologies.slice(0, 3);
+  const hiddenCount = technologies.length - 3;
+  const categoryColor = CATEGORY_COLORS[project.category] ?? "hsl(var(--foreground))";
 
   return (
-    <motion.div
-      className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 hover:border-blue-600/30 transition-all flex flex-col h-full"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      viewport={{ once: true }}
-    >
-      {/* Header */}
-      <div className="flex items-start justify-between mb-2 gap-2">
-        <h3 className="text-lg font-semibold text-white group-hover:text-blue-400 transition-colors leading-tight">
-          {project.title}
-        </h3>
-        {project.date && (
-          <span className="text-xs text-gray-500 bg-white/5 px-2 py-1 rounded-lg whitespace-nowrap flex-shrink-0">
-            {project.date}
-          </span>
-        )}
-      </div>
-
-      {/* Description */}
-      <p className="text-gray-400 text-sm leading-relaxed mb-3">
-        {project.description}
-      </p>
-
-      {/* Key Features */}
-      {project.keyFeatures.length > 0 && (
-        <div className="mb-3">
-          <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Key Features</h4>
-          <ul className="space-y-1">
-            {project.keyFeatures.slice(0, 3).map((feature, i) => (
-              <li key={i} className="flex items-start gap-1.5 text-xs text-gray-400">
-                <span className="w-1 h-1 rounded-full bg-blue-500 mt-1.5 flex-shrink-0" />
-                {feature}
-              </li>
-            ))}
-          </ul>
+    <article className="card-p project-card" style={{ "--pc": categoryColor } as CSSProperties}>
+      <div className="project-cover" aria-hidden="true">
+        <div className="project-cover-top">
+          <span className="project-cat">{project.category}</span>
+          {project.date ? <span className="project-platform">{project.date}</span> : null}
         </div>
-      )}
-
-      {/* Technologies - Display as Icons */}
-      <div className="flex flex-wrap items-center gap-2 mb-3">
-        {visibleTechs.map((tech) => {
-          // Clean technology name
-          const cleanTech = typeof tech === "string"
-            ? tech.replace(/\*\*([^*]+)\*\*/g, "$1")
-                   .replace(/\[([^]]+)\]\([^)]+\)/g, "$1")
-                   .replace(/\[([^\]]+)\]/g, "$1")
-            : tech;
-          
-          // Map technology to icon name
-          const iconName = cleanTech.toLowerCase();
-          
-          return (
-            <TechIcon 
-              key={cleanTech} 
-              name={iconName} 
-              className="w-6 h-6"
-            />
-          );
-        })}
-        {project.technologies.length > 3 && (
-          <button
-            onClick={onToggle}
-            className="text-xs px-2 py-0.5 rounded-full bg-white/5 text-gray-500 border border-white/10 hover:bg-white/10 hover:text-gray-400 transition-colors flex items-center gap-1"
-          >
-            {isExpanded ? (
-              <>
-                <span>Collapse</span>
-                <ChevronUp className="w-3 h-3" />
-              </>
-            ) : (
-              <>
-                <span>Expand</span>
-                <ChevronDown className="w-3 h-3" />
-              </>
-            )}
-          </button>
-        )}
+        <span className="project-glyph">{projectGlyph(project.title)}</span>
+        <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
       </div>
 
-      {/* Spacer to push content to top */}
-      <div className="flex-grow"></div>
+      <div className="project-body">
+        <p className="project-period">
+          {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")} · {project.category}
+        </p>
+        <h3 className="project-title">{project.title}</h3>
+        <p className="project-desc">{project.description}</p>
 
-      {/* Links */}
-      <div className="flex items-center gap-3 pt-4 border-t border-white/5">
-        {project.github && (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-blue-400 hover:text-blue-300 transition-colors"
-          >
-            <GithubIcon className="w-4 h-4" />
-            GitHub
-          </a>
-        )}
-        {project.demo && (
-          <a
-            href={project.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-blue-400 hover:text-blue-300 transition-colors"
-          >
-            <ExternalLink className="w-4 h-4" />
-            Demo
-          </a>
-        )}
-        {!project.github && !project.demo && (
-          <span className="text-sm text-gray-600 italic">Link coming soon</span>
-        )}
+        {project.keyFeatures.length > 0 ? (
+          <div className="project-features">
+            <p className="project-features-label">Key features</p>
+            <ul>
+              {project.keyFeatures.slice(0, 3).map((feature, featureIndex) => (
+                <li key={featureIndex}>{feature}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
+        <div className="project-techs">
+          {visibleTechs.map((tech) => (
+            <span key={tech} className="tech-chip">
+              <TechGlyph name={tech} />
+              {tech}
+            </span>
+          ))}
+          {hiddenCount > 0 ? (
+            <button type="button" className="tech-toggle" aria-expanded={isExpanded} onClick={onToggle}>
+              {isExpanded ? (
+                <>
+                  Show less
+                  <ChevronUp className="w-3 h-3" />
+                </>
+              ) : (
+                <>
+                  +{hiddenCount} more
+                  <ChevronDown className="w-3 h-3" />
+                </>
+              )}
+            </button>
+          ) : null}
+        </div>
+
+        <div className="project-footer">
+          <div className="project-links">
+            {project.github ? (
+              <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link">
+                <GithubIcon className="w-3.5 h-3.5" />
+                GitHub
+              </a>
+            ) : null}
+            {project.demo ? (
+              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-link">
+                <ExternalLink className="w-3.5 h-3.5" />
+                Demo
+              </a>
+            ) : null}
+            {!project.github && !project.demo ? <span className="project-soon">Link coming soon</span> : null}
+          </div>
+        </div>
       </div>
-    </motion.div>
+    </article>
   );
 }
 
@@ -143,81 +150,108 @@ export function Projects({ initialProjects }: { initialProjects: Project[] }) {
   const [expandedProjects, setExpandedProjects] = useState<Set<string>>(new Set());
 
   const filteredProjects = initialProjects
-    .filter((p) => filter === "All" || p.category === filter)
-    .filter((p) =>
-      searchQuery === "" ||
-      p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.technologies.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()))
-    );
+    .filter((project) => filter === "All" || project.category === filter)
+    .filter((project) => {
+      if (searchQuery === "") return true;
+      const query = searchQuery.toLowerCase();
+      return (
+        project.title.toLowerCase().includes(query) ||
+        project.description.toLowerCase().includes(query) ||
+        project.category.toLowerCase().includes(query) ||
+        project.technologies.some((tech) => tech.toLowerCase().includes(query))
+      );
+    });
 
   const toggleProject = (projectId: string) => {
-    const newSet = new Set(expandedProjects);
-    if (newSet.has(projectId)) {
-      newSet.delete(projectId);
-    } else {
-      newSet.add(projectId);
-    }
-    setExpandedProjects(newSet);
+    setExpandedProjects((previous) => {
+      const next = new Set(previous);
+      if (next.has(projectId)) {
+        next.delete(projectId);
+      } else {
+        next.add(projectId);
+      }
+      return next;
+    });
+  };
+
+  const resetFilters = () => {
+    setFilter("All");
+    setSearchQuery("");
   };
 
   return (
-    <section id="projects" className="py-20 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlurFade inView>
-          <h2 className="text-3xl font-bold tracking-tight text-white mb-2">Featured Projects</h2>
-          <p className="text-gray-400 text-lg mb-8 max-w-2xl">
-            A selection of my recent work spanning mobile development, backend services, CI/CD, and AI-powered automation.
-          </p>
-        </BlurFade>
+    <section id="projects" className="section">
+      <div className="wrap">
+        <SectionHeading
+          index="03"
+          tag="Projects"
+          title="Selected"
+          accent="work."
+          lead="A selection of my recent work spanning mobile development, backend services, CI/CD, and AI-powered automation."
+        />
 
-        {/* Search and Filter */}
-        <div className="flex flex-col sm:flex-row gap-4 mb-8">
-          <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search projects..."
-              className="w-full bg-white/5 border border-white/10 rounded-lg pl-10 pr-4 py-2.5 text-white text-sm outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 placeholder-gray-500"
-              aria-label="Search projects"
-            />
+        <div className="projects-toolbar">
+          <div className="projects-search">
+            <span className="field-wrap">
+              <Search className="field-icon w-4 h-4" aria-hidden="true" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search projects, tech, categories..."
+                className="field field-with-icon"
+                aria-label="Search projects"
+              />
+            </span>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Filter className="w-4 h-4 text-gray-500 self-center hidden sm:block" />
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setFilter(cat)}
-                className={`text-xs px-3 py-1.5 rounded-full border transition-colors focus:outline-none focus:ring-1 focus:ring-blue-400 ${
-                  filter === cat
-                    ? "bg-blue-600/20 border-blue-600/30 text-blue-400"
-                    : "bg-white/5 border-white/10 text-gray-400 hover:text-white hover:border-white/20"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+
+          <div className="projects-filters" role="group" aria-label="Filter projects by category">
+            {categories.map((category) => {
+              const isOn = filter === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  className={cn("skill-filter", isOn && "is-on")}
+                  style={{ "--fam": CATEGORY_COLORS[category] ?? "hsl(var(--foreground))" } as CSSProperties}
+                  aria-pressed={isOn}
+                  onClick={() => setFilter(category)}
+                >
+                  <span className="skill-filter-dot" aria-hidden="true" />
+                  {category}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Project Grid */}
+        <p className="projects-count mb-4">
+          {filteredProjects.length} of {initialProjects.length} projects
+        </p>
+
         {filteredProjects.length === 0 ? (
-          <div className="text-center py-12">
-            <p className="text-gray-500 text-sm">No projects found matching your criteria.</p>
+          <div className="project-grid">
+            <div className="projects-empty">
+              <p className="projects-empty-title">No projects match your filters.</p>
+              <p className="projects-empty-text">Try a different search term or clear the current filters.</p>
+              <button type="button" className="btn-secondary btn-sm" onClick={resetFilters}>
+                <RotateCcw className="w-3.5 h-3.5" />
+                Reset filters
+              </button>
+            </div>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="project-grid">
             {filteredProjects.map((project, index) => (
-              <BlurFade key={project.id} delay={0.05 + index * 0.1} inView>
+              <Reveal key={project.id} delay={index % 3} className="h-full">
                 <ProjectCard
                   project={project}
                   index={index}
+                  total={initialProjects.length}
                   isExpanded={expandedProjects.has(project.id)}
                   onToggle={() => toggleProject(project.id)}
                 />
-              </BlurFade>
+              </Reveal>
             ))}
           </div>
         )}

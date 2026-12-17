@@ -75,7 +75,7 @@ function parseMarkdownFile(relativePath: string, raw: string): Project | null {
 
   // Extract description from first paragraph after title
   const lines = raw.split("\n");
-  let descLines: string[] = [];
+  const descLines: string[] = [];
   let foundTitle = false;
   let foundOverview = false;
   let inCodeBlock = false;
@@ -106,64 +106,78 @@ function parseMarkdownFile(relativePath: string, raw: string): Project | null {
   const description = descLines.join(" ").replace(/^[-*]\s+/, "").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\[([^]]+)\]\([^)]+\)/g, "$1").slice(0, 500) || "";
 
   // Extract technologies from Tech Stack section
-  const techMatch = raw.match(/##\s*Tech[\s]*Stack[\s]*\n([\s\S]*?)(?=\n##|\n#\s|$)/m);
+  const techMatch = raw.match(/^#{2,3}\s*Tech(?:nology)?\s*stack[^\n]*\n([\s\S]*?)(?=\n#{1,3}\s|$)/im);
   const technologies: string[] = [];
   if (techMatch) {
     const techText = techMatch[1];
-    // Match both simple dash format and bold markdown format
-    const techItems = techText.match(/^- \*\*([^*]+)\*\*:\s*.+/gm) || 
-                      techText.match(/^- (.+)$/gm) || 
-                      techText.match(/^- (.+)$/gm) || 
-                      [];
-    techItems.forEach((item) => {
-      let tech = item.replace(/^- \*\*([^*]+)\*\*:\s*/, "").trim().split("\n")[0].trim()
-                     .replace(/^- /, "").trim().split("\n")[0].trim();
-      // Clean markdown styling
-      tech = tech.replace(/\*\*([^*]+)\*\*/g, "$1")
-                .replace(/\[([^]]+)\]\([^)]+\)/g, "$1")
-                .replace(/\[([^\]]+)\]/g, "$1")
-                .replace(/[^a-zA-Z0-9-_,.]/g, "");
-      if (tech && tech.length > 0 && tech.length < 100) technologies.push(tech);
-    });
-  }
+    const categoryLabels = new Set([
+      "language",
+      "ui framework",
+      "architecture",
+      "navigation",
+      "dependency injection",
+      "backend",
+      "networking",
+      "image loading",
+      "database",
+      "framework",
+      "runtime",
+      "runtime/language",
+      "api documentation",
+      "authentication",
+      "real-time transport",
+      "integrations",
+      "validation and platform services",
+    ]);
+    const skippedValues = new Set(["manual"]);
 
-  // Map technology names to icon names
-  const technologyIconMap: Record<string, string> = {
-    "Solidity": "Solidity",
-    "Ethereum": "Solidity", // Use solidity icon for ethereum too
-    "Blockchain": "Solidity",
-    "React Native": "React Native",
-    "Flutter": "Flutter",
-    "Swift": "Swift",
-    "Kotlin": "Kotlin",
-    "Android": "Android",
-    "NestJS": "NestJS",
-    "Spring Boot": "Spring Boot",
-    "Next.js": "Next.js",
-    "Node.js": "Node.js",
-    "TypeScript": "TypeScript",
-    "JavaScript": "JavaScript",
-    "Python": "Python",
-    "Docker": "Docker",
-    "Kubernetes": "Docker", // Use docker icon for kubernetes
-    "GitHub Actions": "GitHub Actions",
-    "Git": "Git",
-    "GitHub": "GitHub",
-    "AWS": "AWS",
-    "Firebase": "Firebase",
-    "MongoDB": "MongoDB",
-    "PostgreSQL": "PostgreSQL",
-    "MySQL": "MySQL",
-    "Java": "Java",
-    "PHP": "PHP",
-    "HTML5": "HTML5",
-    "CSS3": "CSS3",
-    "Flask": "Flask",
-    "Symfony": "Symfony",
-    "AI/AIOps": "Node.js", // Use node icon as fallback
-    "DevOps": "Docker", // Use docker icon as fallback
-    "Cloud": "AWS",
-  };
+    const cleanCandidate = (value: string): string =>
+      value
+        .replace(/\*\*([^*]+)\*\*/g, "$1")
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .replace(/`/g, "")
+        .replace(/\([^)]*\)/g, " ")
+        .replace(/\s+/g, " ")
+        .replace(/^[-*•]\s*/, "")
+        .replace(/\s*:?\s*v?\d+(?:\.\d+)+\+?$/i, "")
+        .replace(/\s+v?\d+\+$/i, "")
+        .replace(/[.:;,]+$/g, "")
+        .trim();
+
+    const addTech = (rawValue: string) => {
+      const cleaned = cleanCandidate(rawValue);
+      if (!cleaned || cleaned.length < 2 || cleaned.length > 34) return;
+      if (!/^[A-Z@]/.test(cleaned)) return;
+      if (skippedValues.has(cleaned.toLowerCase())) return;
+      if (technologies.some((tech) => tech.toLowerCase() === cleaned.toLowerCase())) return;
+      technologies.push(cleaned);
+    };
+
+    const splitTechList = (value: string): string[] =>
+      value.split(/\s*[,&]\s*|\s+\/\s+|\s+(?:and|with|via|through)\s+|\s*\+\s*/i);
+
+    for (const rawLine of techText.split("\n")) {
+      const line = rawLine.trim();
+      const bullet = line.match(/^[-*]\s+(.+)$/);
+      if (!bullet) continue;
+      const body = bullet[1].trim();
+      if (body.startsWith("[") || body.includes("](#")) continue;
+
+      const bold = body.match(/^\*\*([^*]+)\*\*\s*:?\s*(.*)$/);
+      if (!bold) {
+        splitTechList(cleanCandidate(body)).forEach(addTech);
+        continue;
+      }
+
+      const label = bold[1].trim();
+      const description = bold[2].trim();
+      if (!categoryLabels.has(label.toLowerCase())) {
+        addTech(label);
+        continue;
+      }
+      splitTechList(cleanCandidate(description)).forEach(addTech);
+    }
+  }
 
   // Also scan the whole file for tech keywords if no Tech Stack section found
   if (technologies.length === 0) {

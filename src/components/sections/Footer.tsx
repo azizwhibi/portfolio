@@ -1,41 +1,79 @@
-"use client";
-
-import { Mail } from "lucide-react"
-import { GithubIcon } from "@/components/ui/Icons";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { portfolioData } from "@/lib/portfolio-data";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/5 bg-black/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-top">
           <div>
-            <div className="flex items-center gap-2 mb-2">
-              <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
-                <span className="text-white font-bold text-sm">AO</span>
-              </div>
-              <span className="text-white font-semibold">{portfolioData.name}</span>
-            </div>
-            <p className="text-gray-500 text-sm">{portfolioData.title}</p>
+            <p className="section-tag">Aziz Ouhibi</p>
+            <p className="footer-big mt-6">
+              Let&rsquo;s work
+              <span className="serif-accent">together.</span>
+            </p>
           </div>
 
-          <div className="flex flex-wrap gap-4 text-sm text-gray-400">
-            <a href={`mailto:${portfolioData.email}`} className="hover:text-blue-400 transition-colors flex items-center gap-1.5">
-              <Mail className="w-4 h-4" />
+          <div className="footer-cta">
+            <p className="footer-cta-text">
+              Open to full-time Agentic AI, AIOps and software quality engineering roles — or a
+              conversation about building reliable AI systems.
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <a href={`mailto:${portfolioData.email}`} className="btn-primary">
+                Email me
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+              <a href="#home" className="badge-spin" aria-label="Back to top">
+                <svg className="badge-ring" viewBox="0 0 100 100" aria-hidden="true">
+                  <defs>
+                    <path
+                      id="footer-badge-circle"
+                      d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                      fill="none"
+                    />
+                  </defs>
+                  <text>
+                    <textPath href="#footer-badge-circle" startOffset="0">
+                      Back to top · Say hello ·
+                    </textPath>
+                  </text>
+                </svg>
+                <span className="badge-center" aria-hidden="true">
+                  <ArrowUp className="w-4 h-4" />
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <span>
+            © {new Date().getFullYear()} {portfolioData.name}. All rights reserved.
+          </span>
+          <div className="footer-bottom-links">
+            <a href={`mailto:${portfolioData.email}`} className="inline-flex items-center gap-1.5">
               Email
             </a>
-            <a href={portfolioData.github} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors flex items-center gap-1.5">
-              <GithubIcon className="w-4 h-4" />
+            <a
+              href={portfolioData.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5"
+            >
+              <GithubIcon className="w-3 h-3" aria-hidden="true" />
               GitHub
             </a>
-            <a href={portfolioData.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors flex items-center gap-1.5">
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            <a
+              href={portfolioData.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5"
+            >
+              <LinkedinIcon className="w-3 h-3" aria-hidden="true" />
               LinkedIn
             </a>
-          </div>
-
-          <div className="text-sm text-gray-600">
-            © {new Date().getFullYear()} {portfolioData.name}. All rights reserved.
           </div>
         </div>
       </div>

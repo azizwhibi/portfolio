@@ -68,6 +68,7 @@ Answer using only the verified portfolio information below. Never invent facts.
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { messages, systemPrompt } = body as { messages?: Array<any>; systemPrompt?: string };
 
     if (!messages || !Array.isArray(messages) || messages.length === 0) {
@@ -81,6 +82,7 @@ export async function POST(request: NextRequest) {
     }
 
     const limitedMessages = messages.slice(-MAX_HISTORY_LENGTH).map(msg => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { id, ...rest } = msg;
       return rest;
     });

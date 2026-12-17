@@ -1,14 +1,20 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { X, Send, Bot, Loader2, Trash2 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { X, Send, Bot, Trash2 } from "lucide-react";
 
 interface Message {
   id: string;
   role: "user" | "assistant";
   content: string;
 }
+
+const SUGGESTED_QUESTIONS = [
+  "What is Aziz's Agentic AI experience?",
+  "What did Aziz build at Tunisie Telecom?",
+  "What is Karhebti?",
+  "Tell me about Aziz's NVIDIA AI certifications.",
+];
 
 export function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -25,7 +31,7 @@ export function Chatbot() {
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages]);
+  }, [messages, scrollToBottom]);
 
   const handleSend = useCallback(async () => {
     const trimmed = input.trim();
@@ -125,146 +131,120 @@ export function Chatbot() {
   ];
 
   return (
-    <>
-      {/* Floating Button */}
-      <motion.button
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white rounded-full px-5 py-3 shadow-lg shadow-blue-600/30 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 focus:ring-offset-black"
-        aria-label="Open chat about Aziz"
-      >
-        <Bot className="w-5 h-5" />
-        <span className="text-sm font-semibold hidden sm:inline">Ask About Aziz</span>
-      </motion.button>
-
-      {/* Chat Panel */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed bottom-20 right-6 z-50 w-[340px] sm:w-[420px] max-h-[520px] bg-gray-950 border border-gray-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden focus:outline-none focus:ring-2 focus:ring-blue-400"
-            role="dialog"
-            aria-label="Chat with Aziz"
-          >
-            {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-gray-800">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-blue-600/20 flex items-center justify-center">
-                  <Bot className="w-4 h-4 text-blue-400" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-white">Ask About Aziz</h3>
-                  <p className="text-xs text-gray-500">
-                    {isLoading ? "Typing..." : "Local portfolio assistant"}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-1">
-                <button
-                  onClick={clearChat}
-                  className="p-1.5 rounded-lg hover:bg-gray-800 text-gray-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-blue-400"
-                  aria-label="Clear chat"
-                  title="Clear chat"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => setIsOpen(false)}
-                  className="p-1.5 rounded-lg hover:bg-gray-800 text-gray-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-blue-400"
-                  aria-label="Close chat"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
+    <div className="chat-root">
+      {isOpen ? (
+        <div className="chat-panel" role="dialog" aria-label="Chat with Aziz">
+          <div className="chat-head">
+            <div className="chat-head-avatar" aria-hidden="true">
+              <Bot className="w-4 h-4" />
             </div>
+            <div className="flex-1 min-w-0">
+              <h3 className="chat-head-title">Ask About Aziz</h3>
+              <p className="chat-head-status">
+                <span className={isLoading ? "chat-head-dot is-busy" : "chat-head-dot"} aria-hidden="true" />
+                {isLoading ? "Thinking..." : "Local portfolio assistant"}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={clearChat}
+              className="chat-icon-btn"
+              aria-label="Clear chat"
+              title="Clear chat"
+            >
+              <Trash2 className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="chat-icon-btn"
+              aria-label="Close chat"
+              title="Close chat"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
 
-            {/* Messages */}
-            <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3 max-h-[340px]">
-              {messages.length === 0 && !isLoading && (
-                <div className="text-center py-4">
-                  <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-blue-600/10 flex items-center justify-center">
-                    <Bot className="w-6 h-6 text-blue-400" />
-                  </div>
-                  <div className="text-sm text-gray-400 whitespace-pre-line">
-                    {defaultMessages[0].content}
-                  </div>
-                  <div className="flex flex-wrap gap-2 justify-center mt-4">
-                    {["What is Aziz's Agentic AI experience?", "What did Aziz build at Tunisie Telecom?", "What is Karhebti?", "Tell me about Aziz's NVIDIA AI certifications."].map((q) => (
-                      <button
-                        key={q}
-                        onClick={() => handleSuggestedQuestion(q)}
-                        className="text-xs px-3 py-1.5 rounded-full bg-gray-800 text-gray-300 hover:bg-blue-600/20 hover:text-blue-300 transition-colors border border-gray-700 focus:outline-none focus:ring-1 focus:ring-blue-400"
-                      >
-                        {q}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
+          <div className="chat-messages">
+            {messages.length === 0 && !isLoading ? (
+              <div className="chat-msg is-bot">{defaultMessages[0].content}</div>
+            ) : null}
 
-              {messages.map((msg) => (
-                <div key={msg.id} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-                  <div className={`max-w-[85%] rounded-xl px-3 py-2 text-sm whitespace-pre-wrap leading-relaxed ${
-                    msg.role === "user"
-                      ? "bg-blue-600 text-white rounded-br-sm"
-                      : "bg-gray-800 text-gray-200 rounded-bl-sm"
-                  }`}>
-                    {msg.content}
-                  </div>
-                </div>
+            {messages.map((msg) => (
+              <div key={msg.id} className={msg.role === "user" ? "chat-msg is-user" : "chat-msg is-bot"}>
+                {msg.content}
+              </div>
+            ))}
+
+            {isLoading ? (
+              <div className="chat-msg is-bot">
+                <span className="chat-typing" role="status" aria-label="Thinking">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              </div>
+            ) : null}
+
+            {error ? (
+              <div className="chat-msg is-bot is-error" role="alert">
+                {error}
+              </div>
+            ) : null}
+
+            <div ref={messagesEndRef} />
+          </div>
+
+          {messages.length === 0 && !isLoading ? (
+            <div className="chat-suggestions">
+              {SUGGESTED_QUESTIONS.map((q) => (
+                <button
+                  key={q}
+                  type="button"
+                  onClick={() => handleSuggestedQuestion(q)}
+                  className="chat-suggestion"
+                >
+                  {q}
+                </button>
               ))}
-
-              {isLoading && (
-                <div className="flex justify-start">
-                  <div className="bg-gray-800 rounded-xl rounded-bl-sm px-3 py-2 text-sm text-gray-400 flex items-center gap-2">
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Thinking...
-                  </div>
-                </div>
-              )}
-
-              {error && (
-                <div className="flex justify-start">
-                  <div className="bg-red-900/30 border border-red-700/30 rounded-xl px-3 py-2 text-sm text-red-400">
-                    {error}
-                  </div>
-                </div>
-              )}
-
-              <div ref={messagesEndRef} />
             </div>
+          ) : null}
 
-            {/* Input */}
-            <div className="px-4 py-3 border-t border-gray-800">
-              <div className="flex gap-2">
-                <textarea
-                  ref={textareaRef}
-                  value={input}
-                  onChange={handleInput}
-                  onKeyDown={handleKeyDown}
-                  placeholder="Ask about Aziz..."
-                  rows={1}
-                  className="flex-1 bg-gray-800 text-white text-sm rounded-lg px-3 py-2 border border-gray-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none placeholder-gray-500 resize-none leading-snug max-h-30"
-                  aria-label="Chat message input"
-                />
-                <button
-                  onClick={handleSend}
-                  disabled={!input.trim() || isLoading}
-                  className="p-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-700 disabled:text-gray-500 text-white rounded-lg transition-colors focus:outline-none focus:ring-1 focus:ring-blue-400 self-end"
-                  aria-label="Send message"
-                >
-                  <Send className="w-4 h-4" />
-                </button>
-              </div>
-              <p className="text-xs text-gray-600 mt-1">Enter to send, Shift+Enter for new line</p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+          <div className="chat-input-row">
+            <textarea
+              ref={textareaRef}
+              value={input}
+              onChange={handleInput}
+              onKeyDown={handleKeyDown}
+              placeholder="Ask about Aziz..."
+              rows={1}
+              className="chat-input"
+              aria-label="Chat message input"
+            />
+            <button
+              type="button"
+              onClick={handleSend}
+              disabled={!input.trim() || isLoading}
+              className="chat-send"
+              aria-label="Send message"
+            >
+              <Send className="w-4 h-4" />
+            </button>
+          </div>
+          <p className="chat-hint">Enter to send · Shift+Enter for new line</p>
+        </div>
+      ) : null}
+
+      <button
+        type="button"
+        onClick={() => setIsOpen((open) => !open)}
+        className="chat-fab"
+        aria-label={isOpen ? "Close chat about Aziz" : "Open chat about Aziz"}
+        aria-expanded={isOpen}
+      >
+        {isOpen ? <X className="w-5 h-5" /> : <Bot className="w-5 h-5" />}
+        {!isOpen ? <span className="chat-fab-badge" aria-hidden="true" /> : null}
+      </button>
+    </div>
   );
 }

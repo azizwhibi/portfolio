@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { BlurFade } from "@/components/ui/blur-fade";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
-import { GithubIcon } from "@/components/ui/Icons";
+import { ArrowUpRight, Check, Copy, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { portfolioData } from "@/lib/portfolio-data";
+import { cn } from "@/lib/utils";
 
 interface FormState {
   name: string;
@@ -20,12 +21,26 @@ interface FormErrors {
 }
 
 type FormStatus = "idle" | "loading" | "success" | "error";
+type CopyField = "email" | "phone";
 
 export function Contact() {
   const [form, setForm] = useState<FormState>({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<FormStatus>("idle");
   const [apiError, setApiError] = useState<string>("");
+  const [copied, setCopied] = useState<CopyField | null>(null);
+
+  const copy = useCallback(async (field: CopyField, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(field);
+      window.setTimeout(() => {
+        setCopied((current) => (current === field ? null : current));
+      }, 1800);
+    } catch {
+      // Clipboard unavailable — keep button idle.
+    }
+  }, []);
 
   const validate = useCallback((data: FormState): FormErrors => {
     const errs: FormErrors = {};
@@ -84,163 +99,220 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BlurFade inView>
-          <h2 className="text-3xl font-bold tracking-tight text-white mb-4">Get In Touch</h2>
-          <p className="text-gray-400 text-lg mb-12 max-w-2xl">
-            Have a project or question? Feel free to reach out.
-          </p>
-        </BlurFade>
+    <section id="contact" className="section">
+      <div className="wrap">
+        <SectionHeading
+          index="06"
+          tag="Contact"
+          title="Let’s build"
+          accent="something reliable."
+          lead="Have a role, project or question in mind? Send a message and I'll get back to you."
+        />
 
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* Contact info */}
-          <div className="space-y-6">
-            <BlurFade delay={0.1} inView>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-blue-600/20 flex items-center justify-center">
-                  <Mail className="w-5 h-5 text-blue-400" />
+        <div className="contact-layout">
+          <div className="contact-left">
+            <Reveal className="contact-lines">
+              <div className="contact-line">
+                <a href={`mailto:${portfolioData.email}`} className="contact-line-main">
+                  <span className="contact-line-icon" aria-hidden="true">
+                    <Mail className="w-4 h-4" />
+                  </span>
+                  <span className="contact-line-text">
+                    <span className="contact-line-label">Email</span>
+                    <span className="contact-line-value">{portfolioData.email}</span>
+                  </span>
+                  <span className="contact-line-arrow" aria-hidden="true">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  className={cn("contact-copy", copied === "email" && "is-done")}
+                  aria-label={copied === "email" ? "Email address copied" : "Copy email address"}
+                  onClick={() => copy("email", portfolioData.email)}
+                >
+                  {copied === "email" ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied === "email" ? "Copied" : "Copy"}
+                </button>
+              </div>
+
+              <div className="contact-line">
+                <a
+                  href={`tel:${portfolioData.phone.replace(/\s+/g, "")}`}
+                  className="contact-line-main"
+                >
+                  <span className="contact-line-icon" aria-hidden="true">
+                    <Phone className="w-4 h-4" />
+                  </span>
+                  <span className="contact-line-text">
+                    <span className="contact-line-label">Phone</span>
+                    <span className="contact-line-value">{portfolioData.phone}</span>
+                  </span>
+                  <span className="contact-line-arrow" aria-hidden="true">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  className={cn("contact-copy", copied === "phone" && "is-done")}
+                  aria-label={copied === "phone" ? "Phone number copied" : "Copy phone number"}
+                  onClick={() => copy("phone", portfolioData.phone)}
+                >
+                  {copied === "phone" ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied === "phone" ? "Copied" : "Copy"}
+                </button>
+              </div>
+
+              <div className="contact-line">
+                <div className="contact-line-main">
+                  <span className="contact-line-icon" aria-hidden="true">
+                    <MapPin className="w-4 h-4" />
+                  </span>
+                  <span className="contact-line-text">
+                    <span className="contact-line-label">Location</span>
+                    <span className="contact-line-value">{portfolioData.location}</span>
+                  </span>
                 </div>
-                <a href={`mailto:${portfolioData.email}`} className="text-gray-300 hover:text-blue-400 transition-colors">
-                  {portfolioData.email}
+              </div>
+            </Reveal>
+
+            <Reveal delay={1}>
+              <span className="contact-reply">
+                <span className="contact-reply-dot" aria-hidden="true" />
+                Open to Agentic AI &amp; software quality roles
+              </span>
+
+              <div className="contact-socials">
+                <a
+                  href={portfolioData.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-btn"
+                  aria-label="Visit GitHub"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href={portfolioData.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-btn"
+                  aria-label="Visit LinkedIn"
+                >
+                  <LinkedinIcon className="w-4 h-4" />
                 </a>
               </div>
-            </BlurFade>
-            <BlurFade delay={0.2} inView>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-blue-600/20 flex items-center justify-center">
-                  <Phone className="w-5 h-5 text-blue-400" />
-                </div>
-                <span className="text-gray-300">{portfolioData.phone}</span>
-              </div>
-            </BlurFade>
-            <BlurFade delay={0.3} inView>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-blue-600/20 flex items-center justify-center">
-                  <MapPin className="w-5 h-5 text-blue-400" />
-                </div>
-                <span className="text-gray-300">{portfolioData.location}</span>
-              </div>
-            </BlurFade>
-            <BlurFade delay={0.4} inView>
-              <div className="flex gap-3">
-                <a href={portfolioData.github} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-blue-400" aria-label="Visit GitHub">
-                  <GithubIcon className="w-5 h-5" />
-                </a>
-                <a href={portfolioData.linkedin} target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-blue-400" aria-label="Visit LinkedIn">
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                </a>
-              </div>
-            </BlurFade>
+            </Reveal>
           </div>
 
-          {/* Contact form */}
-          <BlurFade delay={0.3} inView>
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-              <AnimatePresence mode="wait">
-                {status === "success" && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="p-4 bg-green-600/10 border border-green-600/20 rounded-xl text-green-400 text-sm"
-                  >
-                    Message sent successfully! I'll get back to you soon.
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              <AnimatePresence>
-                {status === "error" && apiError && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="p-4 bg-red-600/10 border border-red-600/20 rounded-xl text-red-400 text-sm"
-                  >
-                    {apiError}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              <div>
-                <label htmlFor="contact-name" className="block text-sm font-medium text-gray-300 mb-1">Full Name</label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  value={form.name}
-                  onChange={(e) => handleChange("name", e.target.value)}
-                  className={`w-full bg-white/5 border rounded-lg px-4 py-2.5 text-white text-sm outline-none focus:ring-2 focus:ring-blue-500 transition-colors ${errors.name ? "border-red-500" : "border-white/10"}`}
-                  placeholder="Your name"
-                  aria-invalid={!!errors.name}
-                  aria-describedby={errors.name ? "name-error" : undefined}
-                />
-                <AnimatePresence>
-                  {errors.name && (
-                    <motion.p id="name-error" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-red-400 text-xs mt-1">{errors.name}</motion.p>
-                  )}
-                </AnimatePresence>
+          <Reveal delay={2}>
+            <div className="contact-form-card">
+              <div className="contact-form-head">
+                <h3 className="contact-form-title">Send a message</h3>
+                <span className="chip">Direct</span>
               </div>
 
-              <div>
-                <label htmlFor="contact-email" className="block text-sm font-medium text-gray-300 mb-1">Email Address</label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  value={form.email}
-                  onChange={(e) => handleChange("email", e.target.value)}
-                  className={`w-full bg-white/5 border rounded-lg px-4 py-2.5 text-white text-sm outline-none focus:ring-2 focus:ring-blue-500 transition-colors ${errors.email ? "border-red-500" : "border-white/10"}`}
-                  placeholder="you@example.com"
-                  aria-invalid={!!errors.email}
-                  aria-describedby={errors.email ? "email-error" : undefined}
-                />
-                <AnimatePresence>
-                  {errors.email && (
-                    <motion.p id="email-error" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-red-400 text-xs mt-1">{errors.email}</motion.p>
-                  )}
-                </AnimatePresence>
-              </div>
+              <form onSubmit={handleSubmit} noValidate>
+                <div className="form-grid has-cols">
+                  <div>
+                    <label htmlFor="contact-name" className="field-label">
+                      Full Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      value={form.name}
+                      onChange={(e) => handleChange("name", e.target.value)}
+                      className={cn("field", errors.name && "is-invalid")}
+                      placeholder="Your name"
+                      aria-invalid={!!errors.name}
+                      aria-describedby={errors.name ? "name-error" : undefined}
+                    />
+                    {errors.name ? (
+                      <p id="name-error" className="field-error">
+                        {errors.name}
+                      </p>
+                    ) : null}
+                  </div>
 
-              <div>
-                <label htmlFor="contact-message" className="block text-sm font-medium text-gray-300 mb-1">Message</label>
-                <textarea
-                  id="contact-message"
-                  value={form.message}
-                  onChange={(e) => handleChange("message", e.target.value)}
-                  rows={4}
-                  className={`w-full bg-white/5 border rounded-lg px-4 py-2.5 text-white text-sm outline-none focus:ring-2 focus:ring-blue-500 resize-none transition-colors ${errors.message ? "border-red-500" : "border-white/10"}`}
-                  placeholder="Tell me about your project..."
-                  aria-invalid={!!errors.message}
-                  aria-describedby={errors.message ? "message-error" : undefined}
-                />
-                <AnimatePresence>
-                  {errors.message && (
-                    <motion.p id="message-error" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-red-400 text-xs mt-1">{errors.message}</motion.p>
-                  )}
-                </AnimatePresence>
-              </div>
+                  <div>
+                    <label htmlFor="contact-email" className="field-label">
+                      Email Address
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      value={form.email}
+                      onChange={(e) => handleChange("email", e.target.value)}
+                      className={cn("field", errors.email && "is-invalid")}
+                      placeholder="you@example.com"
+                      aria-invalid={!!errors.email}
+                      aria-describedby={errors.email ? "email-error" : undefined}
+                    />
+                    {errors.email ? (
+                      <p id="email-error" className="field-error">
+                        {errors.email}
+                      </p>
+                    ) : null}
+                  </div>
 
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                type="submit"
-                disabled={status === "loading"}
-                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-700 disabled:text-gray-500 text-white font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-blue-400"
-              >
-                {status === "loading" ? (
-                  <>
-                    <motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full" />
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-4 h-4" />
-                    Send Message
-                  </>
-                )}
-              </motion.button>
-            </form>
-          </BlurFade>
+                  <div className="span-2">
+                    <label htmlFor="contact-message" className="field-label">
+                      Message
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      value={form.message}
+                      onChange={(e) => handleChange("message", e.target.value)}
+                      rows={5}
+                      className={cn("field", errors.message && "is-invalid")}
+                      placeholder="Tell me about your project..."
+                      aria-invalid={!!errors.message}
+                      aria-describedby={errors.message ? "message-error" : undefined}
+                    />
+                    {errors.message ? (
+                      <p id="message-error" className="field-error">
+                        {errors.message}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <div className="span-2">
+                    <button
+                      type="submit"
+                      disabled={status === "loading"}
+                      className="btn-primary w-full"
+                    >
+                      {status === "loading" ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                          Sending...
+                        </>
+                      ) : (
+                        <>
+                          <Send className="w-4 h-4" aria-hidden="true" />
+                          Send Message
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                {status === "success" ? (
+                  <div className="form-status is-ok" role="status">
+                    <Check className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>Message sent successfully! I&rsquo;ll get back to you soon.</span>
+                  </div>
+                ) : null}
+
+                {status === "error" && apiError ? (
+                  <div className="form-status is-err" role="alert">
+                    <span>{apiError}</span>
+                  </div>
+                ) : null}
+              </form>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

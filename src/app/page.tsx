@@ -1,11 +1,11 @@
 import { Navigation } from "@/components/sections/Navigation";
 import { Hero } from "@/components/sections/Hero";
+import { Figures } from "@/components/sections/Figures";
 import { About } from "@/components/sections/About";
-import { Experience } from "@/components/sections/Experience";
-import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
+import { Projects } from "@/components/sections/Projects";
+import { Journey } from "@/components/sections/Journey";
 import { CICD } from "@/components/sections/CICD";
-import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { Chatbot } from "@/components/chatbot/Chatbot";
@@ -18,14 +18,16 @@ export default async function Home() {
   return (
     <>
       <Navigation />
-      <Hero />
-      <About />
-      <Experience />
-      <Projects initialProjects={projects} />
-      <Skills />
-      <CICD />
-      <Education />
-      <Contact />
+      <main id="main">
+        <Hero />
+        <Figures />
+        <About />
+        <Skills projects={projects} />
+        <Projects initialProjects={projects} />
+        <Journey />
+        <CICD />
+        <Contact />
+      </main>
       <Footer />
       <Chatbot />
     </>
