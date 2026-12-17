@@ -108,20 +108,67 @@ export async function POST(request: NextRequest) {
       top_p: 1,
       reasoning_effort: "medium",
       stop: null,
+      stream: true,
     });
 
-    const assistantMessage = completion.choices[0]?.message?.content;
+    const encoder = new TextEncoder();
+    let cancelled = false;
 
-    if (!assistantMessage) {
-      return NextResponse.json({
-        error: "No response from Groq",
-        fallback: "I couldn't generate a response. Please try again."
-      }, { status: 500 });
-    }
+    const abortUpstream = () => {
+      completion.controller.abort();
+    };
+    request.signal.addEventListener("abort", abortUpstream, { once: true });
 
-    return NextResponse.json({
-      content: assistantMessage,
-      model: GROQ_MODEL,
+    const streamBody = new ReadableStream<Uint8Array>({
+      async start(controller) {
+        const send = (payload: string) => controller.enqueue(encoder.encode(payload));
+        try {
+          for await (const chunk of completion) {
+            if (cancelled) break;
+            const delta = chunk.choices?.[0]?.delta?.content;
+            if (delta) {
+              send(`data: ${JSON.stringify({ delta })}\n\n`);
+            }
+          }
+          if (!cancelled) {
+            send("data: [DONE]\n\n");
+          }
+        } catch (error) {
+          if (!cancelled) {
+            console.error("Chat stream error:", error instanceof Error ? error.message : error);
+            try {
+              send(
+                `data: ${JSON.stringify({
+                  error: "I'm having trouble connecting to the chat service. Please try again.",
+                })}\n\n`
+              );
+            } catch {
+              // Response stream already closed by the client.
+            }
+          }
+        } finally {
+          request.signal.removeEventListener("abort", abortUpstream);
+          try {
+            controller.close();
+          } catch {
+            // Stream was already closed or cancelled.
+          }
+        }
+      },
+      cancel() {
+        cancelled = true;
+        abortUpstream();
+      },
+    });
+
+    return new Response(streamBody, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        Connection: "keep-alive",
+        "X-Accel-Buffering": "no",
+      },
     });
   } catch (error) {
     console.error("Chat API error:", error instanceof Error ? error.message : error);

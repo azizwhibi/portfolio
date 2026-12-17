@@ -22,7 +22,7 @@ What success looks like:
 4. **English only**: the reference has FR/EN switching; deferring i18n for V1.
 5. **Theme**: light "paper" is the default look; dark mode is available via a nav toggle and follows OS preference on first visit (stored in `localStorage.theme`), with a no-flash inline script like the reference.
 6. **Existing dark-hardcoded Tailwind classes** (`bg-blue-600`, `text-gray-400`, `bg-white/5`, `border-white/10`, etc.) will be replaced by semantic design tokens so both themes work everywhere.
-7. **Chatbot and Contact form logic are untouched** — only their presentation is restyled.
+7. **Chatbot presentation is restyled and its replies stream** — `/api/chat` streams Groq completions over SSE, and the client renders tokens progressively; Contact form logic is untouched.
 
 ## Tech Stack
 
@@ -30,7 +30,7 @@ What success looks like:
 - Tailwind CSS v4 (`@import "tailwindcss"`, `@theme inline`)
 - Fonts via `next/font/google`: **Inter Tight** (sans, 400–800), **Instrument Serif** (accent, italic 400), **JetBrains Mono** (400/500), exposed as CSS vars `--font-sans`, `--font-serif`, `--font-mono`
 - framer-motion 13, lucide-react, react-icons (existing `TechIcons.tsx`)
-- No backend changes (`src/app/api/chat/route.ts`, Web3Forms call unchanged)
+- `/api/chat` streams Groq completions over SSE (same model config, prompt and validation); error responses remain JSON with `fallback`; Web3Forms call unchanged
 
 ## Commands
 
@@ -140,7 +140,7 @@ Page sections in order:
 
 9. **Footer** — border-top, wrap; left: AO mark + name + short title; middle: quick links; right: rotating circular text badge (`scroll to top` circular SVG `textPath`, spins 18s linear) with center arrow circle that rotates 45° on hover; bottom line: `© {year} Aziz Ouhibi — Built with Next.js` (mono small, muted).
 
-10. **Chatbot (floating)** — keep `Chatbot.tsx` logic and `chatbot-engine.ts`; restyle launcher as pill `Ask about Aziz` (ink bg/paper text, shadow, pill radius, bottom-right) and panel as `card-p` surface with mono eyebrow header, token-based chat bubbles (user = ink bubble, bot = surface-raised), input as `.field`, suggested-question chips styled like `.chip`. Hidden/light theme coherent.
+10. **Chatbot (floating, streaming)** — restyle launcher as pill ink bg/paper text bottom-right and panel as `card-p` surface with mono eyebrow header, token-based chat bubbles (user = ink bubble, bot = surface-raised), input as `.field`, suggested-question chips styled like `.chip`. Replies stream from `/api/chat` over SSE (`data: {"delta"}` … `data: [DONE]`, plus `data: {"error"}` for mid-stream failures): typing dots until first token, then progressive text with the status switching Thinking → Answering; follow-up turns send prior assistant content; non-OK/empty responses show the existing fallback messages; clearing chat/unmount aborts the request; reduced-motion coherent.
 
 ### Cross-cutting component primitives (new, under `src/components/ui/`)
 - `Reveal.tsx` — client wrapper adding `is-in` via IntersectionObserver with `--i` stagger delay (supports `as`, `delay`, `className`); masks variant for headings.
@@ -156,7 +156,9 @@ Page sections in order:
 - `src/app/layout.tsx` — fonts (Inter Tight, Instrument Serif, JetBrains Mono), metadata (keep Aziz's metadata), theme no-flash script, `lang="en"`, `suppressHydrationWarning` on `<html>`.
 - `src/app/page.tsx` — section order.
 - `src/components/sections/*` — rewrite all: Navigation, Hero, About, Skills, Projects, Experience, Education, CICD, Contact, Footer.
-- `src/components/chatbot/Chatbot.tsx` — presentational restyle only.
+- `src/components/chatbot/Chatbot.tsx` — presentational restyle + streaming send flow (typing → progressive tokens, fallback handling, abort on clear/unmount).
+- `src/lib/chat-stream.ts` — SSE reader (`readChatStream`) used by the chatbot.
+- `src/app/api/chat/route.ts` — streams Groq `chat.completions` chunks as SSE; validation and error JSON unchanged.
 - `src/components/ui/*` — new primitives above; keep/adjust `Icons.tsx`, `TechIcons.tsx`; `blur-fade.tsx`/`dot-pattern.tsx` can be removed if unused (ask first if deleting).
 - `src/lib/portfolio-data.ts` — no content edits; small optional additive fields only if approved (avoid by deriving in components).
 
@@ -187,7 +189,7 @@ No unit test framework is configured. Verification gate:
 3. `npm run build` — production build succeeds.
 4. Manual browser verification (`npm run dev`) at `1440×900`, `1024×768`, `390×844`, in **light** and **dark**:
    - No hydration warnings/console errors; theme persists across reload without flash.
-   - Hero, figures count-up, profile flip card, skills filters/inspector, project gallery + search/filter, timeline scroll fill, certifications links, contact form validation/error state, CV modal, chatbot open/send.
+   - Hero, figures count-up, profile flip card, skills filters/inspector, project gallery + search/filter, timeline scroll fill, certifications links, contact form validation/error state, CV modal, chatbot open/send (progressive streamed text, fallback on error/empty, clear aborts stream).
    - Keyboard-only pass: skip link, nav links, theme switch, filters, tiles, project panels, `<details>`, contact lines/copy, footer back-to-top, chatbot.
    - `prefers-reduced-motion` emulation: reveals/count-ups/swing/strap animation disabled.
 5. No leftover old palette classes (`blue-600`, `gray-950`, `zinc-`, `bg-white/5`, etc.) in `src/components`.
@@ -196,7 +198,7 @@ No unit test framework is configured. Verification gate:
 
 - **Always:** run typecheck + lint + build before finishing; use design tokens; preserve all content in `portfolio-data.ts` and markdown projects; keep CV modal, contact form, chatbot, and links functional; respect reduced motion and keyboard accessibility.
 - **Ask first:** adding/upgrading npm dependencies; changing `portfolio-data.ts` schema/content; removing a section or feature (e.g. project search, AIOps section); adding routes/i18n; deleting unused UI files.
-- **Never:** copy Karoui Elyess's copy, logo, portrait, project images or assets; commit secrets; hardcode dark-only colors; alter `api/chat` or Web3Forms logic; drop the certifications/certificates links.
+- **Never:** copy Karoui Elyess's copy, logo, portrait, project images or assets; commit secrets; hardcode dark-only colors; break `api/chat` validation/prompt/model or Web3Forms logic; drop the certifications/certificates links.
 
 ## Success Criteria
 

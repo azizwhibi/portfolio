@@ -2,6 +2,10 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { X, Send, Bot, Trash2 } from "lucide-react";
+import { readChatStream } from "@/lib/chat-stream";
+
+const FALLBACK_RESPONSE = "I'm having trouble connecting to the chat service. Please try again.";
+const EMPTY_RESPONSE_FALLBACK = "I couldn't generate a response. Please try again.";
 
 interface Message {
   id: string;
@@ -24,83 +28,102 @@ export function Chatbot() {
   const [error, setError] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-
-  const scrollToBottom = useCallback(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, []);
+  const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    scrollToBottom();
-  }, [messages, scrollToBottom]);
+    messagesEndRef.current?.scrollIntoView({ behavior: isLoading ? "auto" : "smooth" });
+  }, [messages, isLoading]);
 
-  const handleSend = useCallback(async () => {
-    const trimmed = input.trim();
-    if (!trimmed || isLoading) return;
-
-    const userMsg: Message = { id: `user-${Date.now()}`, role: "user", content: trimmed };
-    setMessages((prev) => [...prev, userMsg]);
-    setInput("");
-    setIsLoading(true);
-    setError(null);
-
-    // Auto-resize textarea
-    if (textareaRef.current) {
-      textareaRef.current.style.height = "auto";
-    }
-
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages: [...messages, userMsg],
-        }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok || data.error) {
-        const fallback = data.fallback || "I'm having trouble connecting to the chat service. Please try again.";
-        const assistantMsg: Message = { id: `assistant-${Date.now()}`, role: "assistant", content: fallback };
-        setMessages((prev) => [...prev, assistantMsg]);
-        setError(null);
-      } else {
-        const assistantMsg: Message = { id: `assistant-${Date.now()}`, role: "assistant", content: data.content };
-        setMessages((prev) => [...prev, assistantMsg]);
-      }
-    } catch {
-      const assistantMsg: Message = { id: `assistant-${Date.now()}`, role: "assistant", content: "I'm having trouble connecting to the chat service. Please try again." };
-      setMessages((prev) => [...prev, assistantMsg]);
-      setError("Connection failed. Please try again.");
-    } finally {
-      setIsLoading(false);
-    }
-  }, [input, isLoading, messages]);
-
-  const handleSuggestedQuestion = useCallback(async (question: string) => {
-    setInput(question);
-    const userMsg: Message = { id: `user-${Date.now()}`, role: "user", content: question };
-    setMessages((prev) => [...prev, userMsg]);
-    setIsLoading(true);
-    setError(null);
-
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: [userMsg] }),
-      });
-      const data = await response.json();
-      const content = data.content || data.fallback || "I couldn't generate a response.";
-      const assistantMsg: Message = { id: `assistant-${Date.now()}`, role: "assistant", content };
-      setMessages((prev) => [...prev, assistantMsg]);
-    } catch {
-      const assistantMsg: Message = { id: `assistant-${Date.now()}`, role: "assistant", content: "I'm having trouble connecting. Please try again." };
-      setMessages((prev) => [...prev, assistantMsg]);
-    } finally {
-      setIsLoading(false);
-    }
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort();
+      abortRef.current = null;
+    };
   }, []);
+
+  const sendMessage = useCallback(
+    async (raw: string) => {
+      const trimmed = raw.trim();
+      if (!trimmed || abortRef.current) return;
+
+      const userMsg: Message = { id: `user-${Date.now()}`, role: "user", content: trimmed };
+      const assistantId = `assistant-${Date.now()}`;
+      const history = [...messages, userMsg];
+      const controller = new AbortController();
+      abortRef.current = controller;
+
+      let latestContent = "";
+
+      const setAssistantContent = (content: string) => {
+        setMessages((prev) => prev.map((msg) => (msg.id === assistantId ? { ...msg, content } : msg)));
+      };
+
+      setMessages((prev) => [...prev, userMsg, { id: assistantId, role: "assistant", content: "" }]);
+      setInput("");
+      setIsLoading(true);
+      setError(null);
+
+      // Auto-resize textarea
+      if (textareaRef.current) {
+        textareaRef.current.style.height = "auto";
+      }
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: history }),
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          let fallback = FALLBACK_RESPONSE;
+          try {
+            const data = (await response.json()) as { fallback?: unknown };
+            if (typeof data.fallback === "string" && data.fallback) fallback = data.fallback;
+          } catch {
+            // Keep the generic fallback when the error body is not JSON.
+          }
+          setAssistantContent(fallback);
+          return;
+        }
+
+        const result = await readChatStream(response, (delta) => {
+          latestContent += delta;
+          setAssistantContent(latestContent);
+        });
+
+        if (result.error) {
+          if (result.content) {
+            setError(result.error);
+          } else {
+            setAssistantContent(result.error);
+          }
+        } else if (!result.content) {
+          setAssistantContent(EMPTY_RESPONSE_FALLBACK);
+        }
+      } catch (err) {
+        if ((err as Error)?.name === "AbortError" || controller.signal.aborted) return;
+        setAssistantContent(latestContent || FALLBACK_RESPONSE);
+        setError("Connection failed. Please try again.");
+      } finally {
+        if (abortRef.current === controller) abortRef.current = null;
+        if (!controller.signal.aborted) setIsLoading(false);
+      }
+    },
+    [messages]
+  );
+
+  const handleSend = useCallback(() => {
+    void sendMessage(input);
+  }, [input, sendMessage]);
+
+  const handleSuggestedQuestion = useCallback(
+    (question: string) => {
+      void sendMessage(question);
+    },
+    [sendMessage]
+  );
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
@@ -118,8 +141,11 @@ export function Chatbot() {
   }, []);
 
   const clearChat = useCallback(() => {
+    abortRef.current?.abort();
+    abortRef.current = null;
     setMessages([]);
     setError(null);
+    setIsLoading(false);
   }, []);
 
   const defaultMessages: Message[] = [
@@ -129,6 +155,10 @@ export function Chatbot() {
       content: `Hi! I'm Aziz's portfolio assistant. I can tell you about his Agentic AI work, AIOps experience, projects, skills, certifications, and career interests.\n\nTry asking:\n- What is Aziz's Agentic AI experience?\n- What did Aziz build at Tunisie Telecom?\n- What is Karhebti?\n- Tell me about Aziz's NVIDIA AI certifications.`,
     },
   ];
+
+  const lastMessage = messages[messages.length - 1];
+  const awaitingFirstToken = isLoading && lastMessage?.role === "assistant" && !lastMessage.content;
+  const isStreamingAnswer = isLoading && lastMessage?.role === "assistant" && Boolean(lastMessage.content);
 
   return (
     <div className="chat-root">
@@ -142,7 +172,7 @@ export function Chatbot() {
               <h3 className="chat-head-title">Ask About Aziz</h3>
               <p className="chat-head-status">
                 <span className={isLoading ? "chat-head-dot is-busy" : "chat-head-dot"} aria-hidden="true" />
-                {isLoading ? "Thinking..." : "Local portfolio assistant"}
+                {isLoading ? (isStreamingAnswer ? "Answering..." : "Thinking...") : "Local portfolio assistant"}
               </p>
             </div>
             <button
@@ -165,18 +195,20 @@ export function Chatbot() {
             </button>
           </div>
 
-          <div className="chat-messages">
+          <div className="chat-messages" aria-busy={isLoading}>
             {messages.length === 0 && !isLoading ? (
               <div className="chat-msg is-bot">{defaultMessages[0].content}</div>
             ) : null}
 
-            {messages.map((msg) => (
-              <div key={msg.id} className={msg.role === "user" ? "chat-msg is-user" : "chat-msg is-bot"}>
-                {msg.content}
-              </div>
-            ))}
+            {messages.map((msg) =>
+              msg.content ? (
+                <div key={msg.id} className={msg.role === "user" ? "chat-msg is-user" : "chat-msg is-bot"}>
+                  {msg.content}
+                </div>
+              ) : null
+            )}
 
-            {isLoading ? (
+            {awaitingFirstToken ? (
               <div className="chat-msg is-bot">
                 <span className="chat-typing" role="status" aria-label="Thinking">
                   <i />
