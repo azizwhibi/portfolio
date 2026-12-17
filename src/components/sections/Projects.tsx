@@ -9,18 +9,6 @@ import { TechGlyph } from "@/components/ui/TechIcons";
 import type { Project } from "@/lib/markdown-loader";
 import { cn } from "@/lib/utils";
 
-const categories = [
-  "All",
-  "Mobile",
-  "Backend",
-  "Backend and Mobile",
-  "AI/AIOps",
-  "Security",
-  "DevOps",
-  "Testing",
-  "Cloud",
-];
-
 const CATEGORY_COLORS: Record<string, string> = {
   Mobile: "#d97706",
   Backend: "#059669",
@@ -148,6 +136,11 @@ export function Projects({ initialProjects }: { initialProjects: Project[] }) {
   const [filter, setFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedProjects, setExpandedProjects] = useState<Set<string>>(new Set());
+
+  const categories = useMemo(() => {
+    const present = new Set(initialProjects.map((project) => project.category).filter(Boolean));
+    return ["All", ...Array.from(present)];
+  }, [initialProjects]);
 
   const filteredProjects = initialProjects
     .filter((project) => filter === "All" || project.category === filter)

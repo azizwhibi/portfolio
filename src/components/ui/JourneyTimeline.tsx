@@ -113,7 +113,7 @@ export function JourneyTimeline({ onViewCampus }: { onViewCampus: () => void }) 
             >
               <div className="tl-when">
                 <span className="tl-year">{stop.year}</span>
-                <p className="tl-date">{stop.period}</p>
+                {stop.period !== stop.year ? <p className="tl-date">{stop.period}</p> : null}
               </div>
               <span className="tl-dot" aria-hidden="true" />
               <div className="tl-fade">

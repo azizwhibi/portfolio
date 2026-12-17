@@ -575,6 +575,7 @@ textarea.field {
   gap: 12px;
 }
 .nav-home {
+  grid-column: 1;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -661,6 +662,7 @@ textarea.field {
   color: hsl(var(--background));
 }
 .nav-actions {
+  grid-column: 3;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2738,6 +2740,7 @@ textarea.field {
   flex: 1;
 }
 .flood-title {
+  display: block;
   font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3rem);
   font-weight: 700;
   line-height: 1.15;
@@ -2747,6 +2750,7 @@ textarea.field {
   text-overflow: ellipsis;
 }
 .flood-mute {
+  display: block;
   margin-top: 3px;
   font-size: 12px;
   color: hsl(var(--muted-foreground));
@@ -3114,7 +3118,7 @@ textarea.field {
 
 @media (min-width: 768px) {
   .aiops-pipeline {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
   }
   .aiops-step {
@@ -3129,8 +3133,23 @@ textarea.field {
     height: 1px;
     background: hsl(var(--border-strong));
   }
+  .aiops-step:nth-child(3n)::after {
+    display: none;
+  }
   .aiops-grid {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .aiops-pipeline {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .aiops-step:nth-child(3n)::after {
+    display: block;
+  }
+  .aiops-step:last-child::after {
+    display: none;
   }
 }
 
@@ -3224,10 +3243,15 @@ textarea.field {
   transform: rotate(45deg);
 }
 .contact-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   align-self: center;
   flex: none;
   margin-right: 10px;
   padding: 7px 11px;
+  white-space: nowrap;
   border-radius: 999px;
   background: hsl(var(--surface-raised));
   color: hsl(var(--muted-foreground));
@@ -3457,6 +3481,11 @@ textarea.field {
 }
 .footer-bottom-links a:hover {
   color: hsl(var(--foreground));
+}
+@media (min-width: 640px) {
+  .footer-bottom {
+    padding-right: 92px;
+  }
 }
 
 /* ==========================================================================

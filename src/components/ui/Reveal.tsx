@@ -23,6 +23,7 @@ export function Reveal({ children, as: Tag = "div", className, delay = 0, mask =
       const id = requestAnimationFrame(() => setInView(true));
       return () => cancelAnimationFrame(id);
     }
+    const isTallGrid = node.classList.contains("ptable");
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -33,7 +34,9 @@ export function Reveal({ children, as: Tag = "div", className, delay = 0, mask =
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+      isTallGrid
+        ? { threshold: 0, rootMargin: "0px 0px -4% 0px" }
+        : { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
     );
     observer.observe(node);
     return () => observer.disconnect();
