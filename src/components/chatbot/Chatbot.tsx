@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { X, Send, Bot, Trash2 } from "lucide-react";
 import { readChatStream } from "@/lib/chat-stream";
+import { StreamingTypewriter } from "@/lib/typewriter";
 
 const FALLBACK_RESPONSE = "I'm having trouble connecting to the chat service. Please try again.";
 const EMPTY_RESPONSE_FALLBACK = "I couldn't generate a response. Please try again.";
@@ -53,6 +54,7 @@ export function Chatbot() {
       abortRef.current = controller;
 
       let latestContent = "";
+      let typewriter: StreamingTypewriter | null = null;
 
       const setAssistantContent = (content: string) => {
         setMessages((prev) => prev.map((msg) => (msg.id === assistantId ? { ...msg, content } : msg)));
@@ -88,22 +90,58 @@ export function Chatbot() {
           return;
         }
 
+        const reduceMotion =
+          typeof window !== "undefined" &&
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (reduceMotion) {
+          const result = await readChatStream(response, (delta) => {
+            latestContent += delta;
+            setAssistantContent(latestContent);
+          });
+
+          if (result.error) {
+            if (result.content) {
+              setError(result.error);
+            } else {
+              setAssistantContent(result.error);
+            }
+          } else if (!result.content) {
+            setAssistantContent(EMPTY_RESPONSE_FALLBACK);
+          }
+          return;
+        }
+
+        const typer = new StreamingTypewriter({
+          onUpdate: setAssistantContent,
+          signal: controller.signal,
+        });
+        typewriter = typer;
+
         const result = await readChatStream(response, (delta) => {
           latestContent += delta;
-          setAssistantContent(latestContent);
+          typer.push(delta);
         });
 
         if (result.error) {
+          typer.flush();
           if (result.content) {
             setError(result.error);
           } else {
             setAssistantContent(result.error);
           }
-        } else if (!result.content) {
+          return;
+        }
+
+        await typer.finish();
+        if (controller.signal.aborted) return;
+        if (!result.content) {
           setAssistantContent(EMPTY_RESPONSE_FALLBACK);
         }
       } catch (err) {
         if ((err as Error)?.name === "AbortError" || controller.signal.aborted) return;
+        typewriter?.flush();
         setAssistantContent(latestContent || FALLBACK_RESPONSE);
         setError("Connection failed. Please try again.");
       } finally {

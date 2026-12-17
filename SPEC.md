@@ -140,7 +140,7 @@ Page sections in order:
 
 9. **Footer** — border-top, wrap; left: AO mark + name + short title; middle: quick links; right: rotating circular text badge (`scroll to top` circular SVG `textPath`, spins 18s linear) with center arrow circle that rotates 45° on hover; bottom line: `© {year} Aziz Ouhibi — Built with Next.js` (mono small, muted).
 
-10. **Chatbot (floating, streaming)** — restyle launcher as pill ink bg/paper text bottom-right and panel as `card-p` surface with mono eyebrow header, token-based chat bubbles (user = ink bubble, bot = surface-raised), input as `.field`, suggested-question chips styled like `.chip`. Replies stream from `/api/chat` over SSE (`data: {"delta"}` … `data: [DONE]`, plus `data: {"error"}` for mid-stream failures): typing dots until first token, then progressive text with the status switching Thinking → Answering; follow-up turns send prior assistant content; non-OK/empty responses show the existing fallback messages; clearing chat/unmount aborts the request; reduced-motion coherent.
+10. **Chatbot (floating, streaming)** — restyle launcher as pill ink bg/paper text bottom-right and panel as `card-p` surface with mono eyebrow header, token-based chat bubbles (user = ink bubble, bot = surface-raised), input as `.field`, suggested-question chips styled like `.chip`. Replies stream from `/api/chat` over SSE (`data: {"delta"}` … `data: [DONE]`, plus `data: {"error"}` for mid-stream failures): typing dots until the first character, then an adaptive letter-by-letter typewriter reveal (base ~60 cps, accelerates with backlog so bursts finish quickly) while the header status switches Thinking → Answering; follow-up turns send prior assistant content; non-OK/empty responses show the existing fallback messages immediately; clearing chat/unmount aborts the request and animation; `prefers-reduced-motion` skips the typewriter and renders deltas directly.
 
 ### Cross-cutting component primitives (new, under `src/components/ui/`)
 - `Reveal.tsx` — client wrapper adding `is-in` via IntersectionObserver with `--i` stagger delay (supports `as`, `delay`, `className`); masks variant for headings.
@@ -158,6 +158,7 @@ Page sections in order:
 - `src/components/sections/*` — rewrite all: Navigation, Hero, About, Skills, Projects, Experience, Education, CICD, Contact, Footer.
 - `src/components/chatbot/Chatbot.tsx` — presentational restyle + streaming send flow (typing → progressive tokens, fallback handling, abort on clear/unmount).
 - `src/lib/chat-stream.ts` — SSE reader (`readChatStream`) used by the chatbot.
+- `src/lib/typewriter.ts` — adaptive rAF typewriter (`StreamingTypewriter`) revealing streamed text letter by letter.
 - `src/app/api/chat/route.ts` — streams Groq `chat.completions` chunks as SSE; validation and error JSON unchanged.
 - `src/components/ui/*` — new primitives above; keep/adjust `Icons.tsx`, `TechIcons.tsx`; `blur-fade.tsx`/`dot-pattern.tsx` can be removed if unused (ask first if deleting).
 - `src/lib/portfolio-data.ts` — no content edits; small optional additive fields only if approved (avoid by deriving in components).
