@@ -225,4 +225,21 @@ No unit test framework is configured. Verification gate:
 2. **Nav grouping:** OK to merge Experience + Education + Certifications into the "Journey" section and keep AIOps as its own section, giving 6 nav items (About, Skills, Projects, Journey, AIOps, Contact)?
 3. **Language:** Confirm English-only for V1 (no FR/EN toggle).
 4. **Hero title:** OK with "Agentic AI," + serif italic "software quality engineer." as the hero headline derived from your title?
-5. **Theme default:** Follow OS preference on first visit (reference behavior) with manual toggle persisted — OK, or always start light?
+5. **Theme default:** Follow OS preference on first visit (reference behavior) with manual toggle persisted - OK, or always start light?
+
+---
+
+# Delta Spec V2 — Capability Map & Index
+
+Status: **implemented & verified 2026-12-18** — includes adding the 4 requested GitHub project entries to the Projects data.
+
+Two delta specs extend the approved V1 contract. Each is self-contained; all other V1 mappings, tokens, data, features and boundaries remain in force.
+
+| Capability | Delta spec | Supersedes | New dependencies |
+|---|---|---|---|
+| **CAP-01 `projects-showcase`** — reference scroll-driven Projects section (sticky stage + scroll list, mobile stacked cards, Other-projects grid, CSS-only project art) | `SPEC-projects-showcase.md` | V1 mapping item 5 "03 — Projects" restyled card grid (2026-12-17 decision) | none |
+| **CAP-02 `avatar-3d`** — original procedural Three.js avatar in the hero centre, replacing the static arch portrait | `SPEC-avatar-3d.md` | V1 mapping item 1 hero centre only (`/aziz.png` becomes loading poster + no-WebGL fallback) | `three@^0.187.0`, `@types/three@^0.187.0` (dev) |
+
+Shared gates for both deltas: `npm run typecheck`, `npm run lint`, `npm run build` pass; light + dark themes at 1440×900 and 390×844 with no horizontal overflow; `prefers-reduced-motion` honored; keyboard focus visible; no console/hydration errors; existing CV modal, contact form, chatbot, data files and other sections untouched.
+
+Open questions for each capability are listed at the bottom of its delta spec (proposed defaults marked there).

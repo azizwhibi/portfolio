@@ -1,176 +1,282 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
-import { ChevronDown, ChevronUp, ExternalLink, RotateCcw, Search } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  Activity,
+  ArrowUpRight,
+  Boxes,
+  Cloud,
+  FlaskConical,
+  FolderCode,
+  Gamepad2,
+  Layers,
+  Server,
+  ShieldCheck,
+  Smartphone,
+  Workflow,
+} from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
-import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TechGlyph } from "@/components/ui/TechIcons";
 import type { Project } from "@/lib/markdown-loader";
+import {
+  getShowcaseProjects,
+  type ShowcaseIconKey,
+  type ShowcaseProject,
+} from "@/lib/project-showcase";
 import { cn } from "@/lib/utils";
 
-const CATEGORY_COLORS: Record<string, string> = {
-  Mobile: "#d97706",
-  Backend: "#059669",
-  "Backend and Mobile": "#2563eb",
-  "AI/AIOps": "#db2777",
-  Security: "#7c3aed",
-  DevOps: "#0f766e",
-  Testing: "#4f46e5",
-  Cloud: "#0284c7",
+const ICONS: Record<ShowcaseIconKey, ReactNode> = {
+  smartphone: <Smartphone className="w-5 h-5" />,
+  server: <Server className="w-5 h-5" />,
+  layers: <Layers className="w-5 h-5" />,
+  activity: <Activity className="w-5 h-5" />,
+  shield: <ShieldCheck className="w-5 h-5" />,
+  workflow: <Workflow className="w-5 h-5" />,
+  flask: <FlaskConical className="w-5 h-5" />,
+  cloud: <Cloud className="w-5 h-5" />,
+  boxes: <Boxes className="w-5 h-5" />,
+  gamepad: <Gamepad2 className="w-5 h-5" />,
+  folder: <FolderCode className="w-5 h-5" />,
 };
 
-function cleanTechName(tech: string): string {
-  return tech
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/\[([^\]]+)\]/g, "$1")
-    .trim();
+function formatIndex(index: number): string {
+  return String(index + 1).padStart(2, "0");
 }
 
-function projectGlyph(title: string): string {
-  const stopWords = new Set(["the", "a", "an", "and", "of", "for", "with"]);
-  const words = title
-    .replace(/[^a-zA-Z0-9\s]/g, " ")
-    .split(/\s+/)
-    .filter((word) => word.length > 0 && !stopWords.has(word.toLowerCase()));
-  if (words.length === 0) return "PR";
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return `${words[0][0]}${words[1][0]}`.toUpperCase();
-}
+function ProjectArt({ item }: { item: ShowcaseProject }) {
+  const style = { "--tone": item.tone } as CSSProperties;
+  const tech = item.tech;
 
-interface ProjectCardProps {
-  project: Project;
-  index: number;
-  total: number;
-  isExpanded: boolean;
-  onToggle: () => void;
-}
-
-function ProjectCard({ project, index, total, isExpanded, onToggle }: ProjectCardProps) {
-  const technologies = useMemo(() => {
-    const cleaned = project.technologies.map(cleanTechName).filter((tech) => tech.length > 0);
-    return Array.from(new Set(cleaned));
-  }, [project.technologies]);
-
-  const visibleTechs = isExpanded ? technologies : technologies.slice(0, 3);
-  const hiddenCount = technologies.length - 3;
-  const categoryColor = CATEGORY_COLORS[project.category] ?? "hsl(var(--foreground))";
-
-  return (
-    <article className="card-p project-card" style={{ "--pc": categoryColor } as CSSProperties}>
-      <div className="project-cover" aria-hidden="true">
-        <div className="project-cover-top">
-          <span className="project-cat">{project.category}</span>
-          {project.date ? <span className="project-platform">{project.date}</span> : null}
+  if (item.art === "fan") {
+    return (
+      <div className="case-fan project-art project-art--fan" style={style} aria-hidden="true">
+        <div className="case-fan-card case-fan-card--0">
+          <div className="fan-inner fan-inner--ink">
+            <span className="fan-kicker">{item.project.category}</span>
+            <span className="fan-glyph fan-glyph--ghost">{item.glyph.slice(0, 1)}</span>
+            <span className="fan-rule" />
+            <span className="fan-line" />
+            <span className="fan-line fan-line--short" />
+            <span className="fan-line" />
+            <span className="fan-foot-tag">{tech[0] ?? item.glyph}</span>
+          </div>
         </div>
-        <span className="project-glyph">{projectGlyph(project.title)}</span>
-        <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
-      </div>
-
-      <div className="project-body">
-        <p className="project-period">
-          {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")} · {project.category}
-        </p>
-        <h3 className="project-title">{project.title}</h3>
-        <p className="project-desc">{project.description}</p>
-
-        {project.keyFeatures.length > 0 ? (
-          <div className="project-features">
-            <p className="project-features-label">Key features</p>
-            <ul>
-              {project.keyFeatures.slice(0, 3).map((feature, featureIndex) => (
-                <li key={featureIndex}>{feature}</li>
+        <div className="case-fan-card case-fan-card--1">
+          <div className="fan-inner fan-inner--hero">
+            <span className="fan-kicker">{item.year}</span>
+            <span className="fan-glyph fan-glyph--main">{item.glyph}</span>
+            <span className="fan-name">{item.title}</span>
+            <span className="fan-rule" />
+            <ul className="fan-facts">
+              {item.facts.map((fact) => (
+                <li key={fact}>{fact}</li>
               ))}
             </ul>
           </div>
-        ) : null}
-
-        <div className="project-techs">
-          {visibleTechs.map((tech) => (
-            <span key={tech} className="tech-chip">
-              <TechGlyph name={tech} />
-              {tech}
-            </span>
-          ))}
-          {hiddenCount > 0 ? (
-            <button type="button" className="tech-toggle" aria-expanded={isExpanded} onClick={onToggle}>
-              {isExpanded ? (
-                <>
-                  Show less
-                  <ChevronUp className="w-3 h-3" />
-                </>
-              ) : (
-                <>
-                  +{hiddenCount} more
-                  <ChevronDown className="w-3 h-3" />
-                </>
-              )}
-            </button>
-          ) : null}
         </div>
-
-        <div className="project-footer">
-          <div className="project-links">
-            {project.github ? (
-              <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link">
-                <GithubIcon className="w-3.5 h-3.5" />
-                GitHub
-              </a>
-            ) : null}
-            {project.demo ? (
-              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-link">
-                <ExternalLink className="w-3.5 h-3.5" />
-                Demo
-              </a>
-            ) : null}
-            {!project.github && !project.demo ? <span className="project-soon">Link coming soon</span> : null}
+        <div className="case-fan-card case-fan-card--2">
+          <div className="fan-inner fan-inner--paper">
+            <span className="fan-kicker">{item.glyph} · stack</span>
+            <div className="fan-bars">
+              {tech.slice(0, 5).map((name, barIndex) => (
+                <span key={name} style={{ "--h": `${34 + ((barIndex * 17) % 42)}%` } as CSSProperties} />
+              ))}
+            </div>
+            <span className="fan-rule" />
+            <span className="fan-line" />
+            <span className="fan-line fan-line--short" />
+            <span className="fan-foot-tag">{tech[1] ?? item.project.category}</span>
           </div>
         </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="project-art project-art--screen" style={style} aria-hidden="true">
+      <div className="pa-top">
+        <span className="pa-window">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="pa-repo">{item.repo ?? item.project.id}</span>
+        <span className="pa-year">{item.year}</span>
+      </div>
+      <div className="pa-main">
+        <div className="pa-copy">
+          <span className="pa-kicker">{item.project.category}</span>
+          <span className="pa-glyph">{item.glyph}</span>
+          <span className="pa-name">{item.title}</span>
+          <ul className="pa-facts">
+            {item.facts.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="pa-board">
+          <span className="pa-board-ring pa-board-ring--a" />
+          <span className="pa-board-ring pa-board-ring--b" />
+          <span className="pa-board-glyph">{item.glyph}</span>
+          <div className="pa-board-rows">
+            <span />
+            <span />
+            <span />
+          </div>
+        </div>
+      </div>
+      <div className="pa-foot">
+        {tech.slice(0, 4).map((name) => (
+          <span key={name} className="pa-pill">
+            {name}
+          </span>
+        ))}
+        <span className="pa-brand">azizwhibi</span>
+      </div>
+    </div>
+  );
+}
+
+function ShowcaseVisual({ item }: { item: ShowcaseProject }) {
+  const isFan = item.art === "fan";
+  return (
+    <div className={cn("showcase-visual", isFan ? "is-fan" : "is-screen")} aria-hidden="true">
+      {isFan ? (
+        <ProjectArt item={item} />
+      ) : (
+        <div className="showcase-screen">
+          <ProjectArt item={item} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function TechChips({ item, limit, label }: { item: ShowcaseProject; limit: number; label: string }) {
+  const tech = item.tech.slice(0, limit);
+  if (tech.length === 0) return null;
+  return (
+    <ul className="chip-row" aria-label={label}>
+      {tech.map((name) => (
+        <li key={name}>
+          <span className="chip">{name}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ProjectActions({ item, label }: { item: ShowcaseProject; label: string }) {
+  if (!item.project.github) {
+    return (
+      <div className="showcase-actions">
+        <span className="showcase-soon">Link coming soon</span>
+      </div>
+    );
+  }
+  return (
+    <div className="showcase-actions">
+      <a
+        href={item.project.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn-secondary showcase-repo-btn"
+        aria-label={label}
+      >
+        <GithubIcon className="w-4 h-4" />
+        View repository
+        <ArrowUpRight className="w-4 h-4" />
+      </a>
+    </div>
+  );
+}
+
+function ShowcaseEyebrow({ item, index }: { item: ShowcaseProject; index: number }) {
+  return (
+    <p className="eyebrow showcase-eyebrow">
+      <span className="showcase-idx">{formatIndex(index)}</span>
+      <span>{item.year}</span>
+      {index === 0 ? <span className="chip-ink">Featured</span> : null}
+    </p>
+  );
+}
+
+function OtherCard({ item, index }: { item: ShowcaseProject; index: number }) {
+  return (
+    <article className="other-card" style={{ "--tone": item.tone } as CSSProperties}>
+      <div className="other-head" aria-hidden="true">
+        <span className="other-year">{item.year}</span>
+        <span className="other-icon">{ICONS[item.icon]}</span>
+        <span className="other-num">{formatIndex(index)}</span>
+      </div>
+      <div className="other-body">
+        <h3 className="other-title">{item.title}</h3>
+        <p className="other-tagline">{item.tagline}</p>
+        <p className="other-desc">{item.project.description}</p>
+        <TechChips item={item} limit={4} label={`${item.title} tech stack`} />
+        {item.project.github ? (
+          <a
+            href={item.project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="other-link"
+            aria-label={`View ${item.title} repository on GitHub`}
+          >
+            View repository
+            <span className="other-link-arrow" aria-hidden="true">
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </span>
+          </a>
+        ) : null}
       </div>
     </article>
   );
 }
 
 export function Projects({ initialProjects }: { initialProjects: Project[] }) {
-  const [filter, setFilter] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [expandedProjects, setExpandedProjects] = useState<Set<string>>(new Set());
+  const { featured, other } = useMemo(() => getShowcaseProjects(initialProjects), [initialProjects]);
+  const [active, setActive] = useState(0);
+  const itemRefs = useRef<Array<HTMLLIElement | null>>([]);
+  const activeIndex = Math.min(active, Math.max(featured.length - 1, 0));
 
-  const categories = useMemo(() => {
-    const present = new Set(initialProjects.map((project) => project.category).filter(Boolean));
-    return ["All", ...Array.from(present)];
-  }, [initialProjects]);
+  useEffect(() => {
+    if (featured.length === 0) return;
+    const mq = window.matchMedia("(min-width: 1024px)");
+    let observer: IntersectionObserver | null = null;
 
-  const filteredProjects = initialProjects
-    .filter((project) => filter === "All" || project.category === filter)
-    .filter((project) => {
-      if (searchQuery === "") return true;
-      const query = searchQuery.toLowerCase();
-      return (
-        project.title.toLowerCase().includes(query) ||
-        project.description.toLowerCase().includes(query) ||
-        project.category.toLowerCase().includes(query) ||
-        project.technologies.some((tech) => tech.toLowerCase().includes(query))
+    const connect = () => {
+      observer?.disconnect();
+      observer = null;
+      if (!mq.matches) return;
+      observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.filter((entry) => entry.isIntersecting);
+          if (visible.length === 0) return;
+          const mid = window.innerHeight / 2;
+          visible.sort((a, b) => {
+            const aMid = a.boundingClientRect.top + a.boundingClientRect.height / 2;
+            const bMid = b.boundingClientRect.top + b.boundingClientRect.height / 2;
+            return Math.abs(aMid - mid) - Math.abs(bMid - mid);
+          });
+          const index = Number((visible[0].target as HTMLElement).dataset.index);
+          if (Number.isInteger(index)) setActive(index);
+        },
+        { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
       );
-    });
+      itemRefs.current.forEach((item) => {
+        if (item) observer?.observe(item);
+      });
+    };
 
-  const toggleProject = (projectId: string) => {
-    setExpandedProjects((previous) => {
-      const next = new Set(previous);
-      if (next.has(projectId)) {
-        next.delete(projectId);
-      } else {
-        next.add(projectId);
-      }
-      return next;
-    });
-  };
+    connect();
+    mq.addEventListener("change", connect);
+    return () => {
+      mq.removeEventListener("change", connect);
+      observer?.disconnect();
+    };
+  }, [featured.length]);
 
-  const resetFilters = () => {
-    setFilter("All");
-    setSearchQuery("");
-  };
+  const progress = featured.length > 0 ? ((activeIndex + 1) / featured.length) * 100 : 0;
 
   return (
     <section id="projects" className="section">
@@ -183,71 +289,104 @@ export function Projects({ initialProjects }: { initialProjects: Project[] }) {
           lead="A selection of my recent work spanning mobile development, backend services, CI/CD, and AI-powered automation."
         />
 
-        <div className="projects-toolbar">
-          <div className="projects-search">
-            <span className="field-wrap">
-              <Search className="field-icon w-4 h-4" aria-hidden="true" />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search projects, tech, categories..."
-                className="field field-with-icon"
-                aria-label="Search projects"
-              />
-            </span>
+        {featured.length === 0 && other.length === 0 ? (
+          <div className="showcase-empty">
+            <p className="showcase-soon">Projects are being updated — check back soon.</p>
           </div>
+        ) : null}
 
-          <div className="projects-filters" role="group" aria-label="Filter projects by category">
-            {categories.map((category) => {
-              const isOn = filter === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  className={cn("skill-filter", isOn && "is-on")}
-                  style={{ "--fam": CATEGORY_COLORS[category] ?? "hsl(var(--foreground))" } as CSSProperties}
-                  aria-pressed={isOn}
-                  onClick={() => setFilter(category)}
-                >
-                  <span className="skill-filter-dot" aria-hidden="true" />
-                  {category}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        {featured.length > 0 ? (
+          <>
+            <div className="showcase">
+              <div className="showcase-stage-wrap">
+                <div className="showcase-stage">
+                  <div className="showcase-meta">
+                    <span key={`count-${activeIndex}`} className="showcase-count tabular">
+                      {formatIndex(activeIndex)} / {String(featured.length).padStart(2, "0")}
+                    </span>
+                    <span className="showcase-progress" aria-hidden="true">
+                      <span style={{ width: `${progress}%` }} />
+                    </span>
+                    <span key={`title-${activeIndex}`} className="showcase-current">
+                      {featured[activeIndex].title}
+                    </span>
+                  </div>
+                  <div className="showcase-frames">
+                    {featured.map((item, index) => (
+                      <div
+                        key={item.project.id}
+                        className={cn(
+                          "showcase-frame",
+                          index === activeIndex && "is-active",
+                          index < activeIndex && "is-past"
+                        )}
+                        aria-hidden={index !== activeIndex}
+                      >
+                        <ShowcaseVisual item={item} />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
 
-        <p className="projects-count mb-4">
-          {filteredProjects.length} of {initialProjects.length} projects
-        </p>
+              <ol className="showcase-list" aria-label="Featured projects">
+                {featured.map((item, index) => (
+                  <li
+                    key={item.project.id}
+                    ref={(node) => {
+                      itemRefs.current[index] = node;
+                    }}
+                    data-index={index}
+                    className={cn("showcase-item", index === activeIndex && "is-active")}
+                  >
+                    <ShowcaseEyebrow item={item} index={index} />
+                    <h3 className="showcase-title">{item.title}</h3>
+                    <p className="showcase-tagline">{item.tagline}</p>
+                    <p className="showcase-desc">{item.project.description}</p>
+                    <TechChips item={item} limit={6} label={`${item.title} tech stack`} />
+                    <ProjectActions
+                      item={item}
+                      label={`View ${item.title} repository on GitHub`}
+                    />
+                  </li>
+                ))}
+              </ol>
+            </div>
 
-        {filteredProjects.length === 0 ? (
-          <div className="project-grid">
-            <div className="projects-empty">
-              <p className="projects-empty-title">No projects match your filters.</p>
-              <p className="projects-empty-text">Try a different search term or clear the current filters.</p>
-              <button type="button" className="btn-secondary btn-sm" onClick={resetFilters}>
-                <RotateCcw className="w-3.5 h-3.5" />
-                Reset filters
-              </button>
+            <div className="showcase-mobile">
+              {featured.map((item, index) => (
+                <article key={item.project.id} className="showcase-card">
+                  <ShowcaseVisual item={item} />
+                  <div className="showcase-card-body">
+                    <ShowcaseEyebrow item={item} index={index} />
+                    <h3 className="showcase-title">{item.title}</h3>
+                    <p className="showcase-tagline">{item.tagline}</p>
+                    <p className="showcase-desc">{item.project.description}</p>
+                    <TechChips item={item} limit={6} label={`${item.title} tech stack`} />
+                    <ProjectActions
+                      item={item}
+                      label={`View ${item.title} repository on GitHub`}
+                    />
+                  </div>
+                </article>
+              ))}
+            </div>
+          </>
+        ) : null}
+
+        {other.length > 0 ? (
+          <div className="other-projects">
+            <div className="other-head-row">
+              <p className="eyebrow">Other projects · {String(other.length).padStart(2, "0")}</p>
+              <span className="other-rule" aria-hidden="true" />
+            </div>
+            <div className="other-grid" data-cols={other.length % 3 === 0 ? "3" : "2"}>
+              {other.map((item, index) => (
+                <OtherCard key={item.project.id} item={item} index={index} />
+              ))}
             </div>
           </div>
-        ) : (
-          <div className="project-grid">
-            {filteredProjects.map((project, index) => (
-              <Reveal key={project.id} delay={index % 3} className="h-full">
-                <ProjectCard
-                  project={project}
-                  index={index}
-                  total={initialProjects.length}
-                  isExpanded={expandedProjects.has(project.id)}
-                  onToggle={() => toggleProject(project.id)}
-                />
-              </Reveal>
-            ))}
-          </div>
-        )}
+        ) : null}
       </div>
     </section>
   );

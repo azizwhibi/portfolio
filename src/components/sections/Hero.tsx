@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Download, ExternalLink, FileText, Mail, X } from "lucide-react";
+import { ArrowUpRight, Download, ExternalLink, FileText, Hand, Mail, X } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
+import Avatar3D, { type Avatar3DHandle, type AvatarStatus } from "@/components/ui/Avatar3D";
 import { portfolioData, type CvItem } from "@/lib/portfolio-data";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +12,15 @@ export function Hero() {
   const [selectedCv, setSelectedCv] = useState<CvItem | null>(null);
   const isModalOpen = selectedCv !== null;
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const avatarRef = useRef<Avatar3DHandle>(null);
+  const [avatarStatus, setAvatarStatus] = useState<AvatarStatus>("loading");
+  const [greeted, setGreeted] = useState(false);
+
+  const handleSayHi = useCallback(() => {
+    if (avatarStatus !== "ready") return;
+    avatarRef.current?.greet();
+    setGreeted(true);
+  }, [avatarStatus]);
 
   // Let the nav (desktop + mobile overlay) open this same CV modal.
   useEffect(() => {
@@ -65,25 +75,73 @@ export function Hero() {
           </div>
 
           <div className="hero-center hero-in" style={stagger(1)}>
-            <div className="hero-stage">
-              <div className="hero-ghost" aria-hidden="true">
-                <span className="hero-ghost-l">AZ</span>
-                <span className="hero-ghost-r">IZ</span>
-              </div>
-              <div className="hero-media">
-                <div className="hero-portrait">
-                  <Image
-                    src="/aziz.png"
-                    alt="Aziz Ouhibi — Agentic AI & software quality engineer"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 60vw, 420px"
-                    style={{ objectPosition: "50% 16%" }}
+            <figure className="hero-media">
+              <div className="hero-media-stage">
+                <div className="hero-ghost" aria-hidden="true">
+                  <span className="hero-ghost-l">
+                    <span className="ghost-letter" style={{ "--l": 0 } as CSSProperties}>
+                      A
+                    </span>
+                    <span className="ghost-letter" style={{ "--l": 1 } as CSSProperties}>
+                      Z
+                    </span>
+                  </span>
+                  <span className="hero-ghost-r">
+                    <span className="ghost-letter" style={{ "--l": 2 } as CSSProperties}>
+                      I
+                    </span>
+                    <span className="ghost-letter" style={{ "--l": 3 } as CSSProperties}>
+                      Z
+                    </span>
+                  </span>
+                </div>
+                <span className="hero-shadow" aria-hidden="true" />
+                <div
+                  className="hero-stage"
+                  role="img"
+                  data-status={avatarStatus}
+                  aria-label={
+                    avatarStatus === "fallback"
+                      ? "Portrait of Aziz Ouhibi"
+                      : avatarStatus === "static"
+                        ? "3D avatar of Aziz Ouhibi — stylized bust in a white shirt and dark blazer"
+                        : "Animated 3D avatar of Aziz Ouhibi — stylized bust in a white shirt and dark blazer"
+                  }
+                >
+                  <span className="avatar-poster" aria-hidden="true">
+                    <Image
+                      src="/aziz.png"
+                      alt=""
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 70vw, 420px"
+                      style={{ objectFit: "cover", objectPosition: "50% 16%" }}
+                    />
+                  </span>
+                  <Avatar3D ref={avatarRef} onStatusChange={setAvatarStatus} />
+                  <button
+                    type="button"
+                    className="hero-stage-hit"
+                    aria-hidden="true"
+                    tabIndex={-1}
+                    disabled={avatarStatus !== "ready"}
+                    onClick={handleSayHi}
                   />
                 </div>
-                <span className="hero-caption">Aziz Ouhibi · Ariana, Tunisia</span>
               </div>
-            </div>
+              <figcaption className="hero-caption-row">
+                <button
+                  type="button"
+                  className={cn("btn-icon hero-sayhi", greeted && "is-used")}
+                  aria-label="Say hi to Aziz"
+                  disabled={avatarStatus !== "ready"}
+                  onClick={handleSayHi}
+                >
+                  <Hand className="w-5 h-5" aria-hidden="true" />
+                </button>
+                <span className="hero-caption">Aziz Ouhibi · Ariana, Tunisia</span>
+              </figcaption>
+            </figure>
           </div>
 
           <div className="hero-right">

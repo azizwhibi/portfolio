@@ -106,7 +106,7 @@ function parseMarkdownFile(relativePath: string, raw: string): Project | null {
   const description = descLines.join(" ").replace(/^[-*]\s+/, "").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\[([^]]+)\]\([^)]+\)/g, "$1").slice(0, 500) || "";
 
   // Extract technologies from Tech Stack section
-  const techMatch = raw.match(/^#{2,3}\s*Tech(?:nology)?\s*stack[^\n]*\n([\s\S]*?)(?=\n#{1,3}\s|$)/im);
+  const techMatch = raw.match(/^#{2,3}\s*Tech(?:nology)?\s*stack[^\n]*\n([\s\S]*?)(?=\n#{1,3}\s|(?![\s\S]))/im);
   const technologies: string[] = [];
   if (techMatch) {
     const techText = techMatch[1];
@@ -169,7 +169,7 @@ function parseMarkdownFile(relativePath: string, raw: string): Project | null {
         continue;
       }
 
-      const label = bold[1].trim();
+      const label = bold[1].trim().replace(/:$/, "");
       const description = bold[2].trim();
       if (!categoryLabels.has(label.toLowerCase())) {
         addTech(label);
@@ -258,6 +258,10 @@ function determineCategory(
   if (relativePath.includes("arabsoft") && (combined.includes("react native") || combined.includes("java") || combined.includes("spring boot"))) return "Backend and Mobile";
   if (relativePath.includes("karhebti backend")) return "Backend";
   if (relativePath.includes("ci/cd")) return "AI/AIOps";
+  if (relativePath.includes("devarena")) return "Full-Stack";
+  if (relativePath.includes("buenaguard-ai")) return "Security";
+  if (relativePath.includes("tunweather-ai")) return "AI/AIOps";
+  if (relativePath.includes("last-line-defense")) return "Game";
   
   // Fallback categorization
   if (combined.includes("react native") || combined.includes("flutter") || combined.includes("mobile") || combined.includes("swift") || combined.includes("kotlin")) return "Mobile";
